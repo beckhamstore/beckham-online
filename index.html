@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0a1633" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 <title>BECKHAM ONLINE | منصة الثانوية العامة</title>
 <meta name="description" content="كل مواد الثانوية العامة في مكان واحد — حصص فيديو وامتحانات إلكترونية ومتابعة مستمرة" />
 <meta property="og:title" content="BECKHAM ONLINE | منصة الثانوية العامة" />
@@ -235,6 +238,13 @@ footer.site ul a:hover{color:var(--yellow)}
   padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(20,140,70,.4);min-height:52px}
 .wa-float:hover{background:#1da851}
 
+/* App download float */
+.app-float{position:fixed;inset-inline-end:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:70;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--navy),#0a1633);
+  color:var(--yellow);font-weight:900;padding:13px 22px;border-radius:999px;border:1.5px solid rgba(255,194,28,.55);
+  box-shadow:0 14px 30px rgba(6,22,51,.42);min-height:52px}
+.app-float:hover{background:linear-gradient(135deg,var(--navy3),var(--navy))}
+
 /* Teacher page */
 .teacher-hero{margin-top:30px;border-radius:28px;color:#fff;padding:36px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;
   background:radial-gradient(600px 300px at 90% -20%,rgba(255,194,28,.32),transparent 60%),linear-gradient(150deg,var(--navy3),var(--navy2));
@@ -397,6 +407,7 @@ footer.site ul a:hover{color:var(--yellow)}
   .auth-card{padding:30px 20px}
   .form-grid{grid-template-columns:1fr}
   .wa-float{padding:12px 17px;font-size:14.5px}
+  .app-float{inset-inline-end:12px;padding:11px 15px;font-size:14px;min-height:48px}
   .tabs .tab{flex:1;padding:11px 10px;font-size:14.5px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -470,6 +481,7 @@ footer.site ul a:hover{color:var(--yellow)}
 </footer>
 
 <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="تواصل مع الدعم الفني على واتساب"></a>
+<a class="app-float" href="https://beckhamstore.github.io/beckham-online/BECKHAM-ONLINE.apk" download aria-label="تنزيل تطبيق BECKHAM ONLINE">📱 تنزيل التطبيق</a>
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
   <div class="modal" id="modalBox"></div>
 </div>
@@ -1853,6 +1865,13 @@ document.addEventListener("submit", function(ev){
     }
   }
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
 </script>
 </body>
 </html>

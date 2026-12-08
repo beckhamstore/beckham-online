@@ -1,0 +1,16 @@
+{
+  "name": "BECKHAM ONLINE — منصة الثانوية العامة",
+  "short_name": "BECKHAM ONLINE",
+  "start_url": "/beckham-online/",
+  "scope": "/beckham-online/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0a1633",
+  "background_color": "#0a1633",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
