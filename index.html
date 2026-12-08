@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>BECKHAM ONLINE | منصة الثانوية العامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f44; --navy2:#061633; --navy3:#14336e; --orange:#ff8a00; --orange2:#f97316;
+  --yellow:#ffc21c; --ink:#16233f; --muted:#5f6f8c; --bg:#f4f7fc; --card:#ffffff;
+  --line:#e2e9f5; --green:#1faa55; --wa:#22c15e; --red:#dc2626;
+  --shadow:0 10px 30px rgba(10,31,68,.09); --shadow-lg:0 22px 50px rgba(10,31,68,.16);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+img,svg{display:block}
+.container{width:min(1220px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid rgba(255,138,0,.55);outline-offset:2px;border-radius:8px}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  box-shadow:0 4px 24px rgba(10,31,68,.08)}
+.header-in{display:flex;align-items:center;gap:26px;min-height:74px}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(140deg,var(--yellow),var(--orange2));
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:26px;box-shadow:0 8px 18px rgba(249,115,22,.35)}
+.logo-text{line-height:1.1}
+.logo-text b{display:block;font-size:19px;font-weight:900;color:var(--navy);letter-spacing:.4px}
+.logo-text span{display:block;font-size:12.5px;font-weight:800;color:var(--orange2);letter-spacing:4.5px}
+nav.main{display:flex;gap:6px;margin-inline-start:8px}
+nav.main a{padding:9px 15px;border-radius:11px;font-weight:700;color:var(--ink);font-size:16px;min-height:44px;display:flex;align-items:center}
+nav.main a:hover{background:#eef3fb;color:var(--navy3)}
+nav.main a.active{color:var(--orange2)}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:11px 22px;font-weight:800;font-size:15.5px;min-height:46px;transition:transform .15s,box-shadow .15s,background .15s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;box-shadow:0 10px 22px rgba(249,115,22,.32)}
+.btn-orange:hover{box-shadow:0 14px 28px rgba(249,115,22,.42)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy3)}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange2)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-outline-w{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.65)}
+.btn-outline-w:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 22px rgba(34,193,94,.3)}
+.btn-block{width:100%}
+.btn-sm{padding:8px 16px;min-height:42px;font-size:14.5px}
+.user-chip{display:flex;align-items:center;gap:10px}
+.user-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,var(--navy3),var(--navy));
+  color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:17px}
+.user-name{font-weight:800;color:var(--navy);max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--navy)}
+.icon-btn:hover{border-color:var(--orange);color:var(--orange2)}
+.menu-btn{display:none}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 0 16px;background:#fff}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:flex;align-items:center;min-height:48px;padding:8px 6px;font-weight:800;color:var(--navy);border-bottom:1px solid #f0f4fa}
+.mobile-nav .row{display:flex;gap:10px;margin-top:14px}
+.mobile-nav .row .btn{flex:1}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;margin-top:26px;border-radius:30px;color:#fff;text-align:center;
+  background:radial-gradient(900px 480px at 85% -10%,rgba(255,194,28,.35),transparent 60%),
+             radial-gradient(700px 500px at 8% 110%,rgba(255,138,0,.28),transparent 60%),
+             linear-gradient(150deg,var(--navy3),var(--navy) 55%,var(--navy2));
+  padding:74px 26px 66px;box-shadow:var(--shadow-lg)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(closest-side at 50% 40%,#000,transparent)}
+.hero>*{position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:7px 18px;border-radius:999px;font-weight:700;font-size:14.5px;color:#ffe9bd}
+.hero h1{margin:20px 0 6px;font-size:clamp(42px,7.5vw,78px);font-weight:900;letter-spacing:1px;line-height:1.12}
+.hero h1 .hl{color:var(--yellow)}
+.hero p.lead{max-width:680px;margin:10px auto 0;font-size:clamp(16.5px,2.4vw,20px);color:#d7e2f5;font-weight:600}
+.hero-btns{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:34px}
+.hero-btns .btn{padding:14px 34px;font-size:17px;border-radius:14px;min-height:54px}
+.hero-feats{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin-top:36px;color:#c9d8f2;font-weight:700;font-size:15px}
+.hero-feats span{display:inline-flex;align-items:center;gap:7px}
+.hero-feats svg{color:var(--yellow)}
+
+/* ---------- Sections ---------- */
+section.block{padding:58px 0 6px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 34px}
+.sec-head .tag{display:inline-block;background:#fff3e0;color:var(--orange2);font-weight:800;font-size:14px;
+  padding:5px 16px;border-radius:999px;margin-bottom:12px}
+.sec-head h2{margin:0;font-size:clamp(27px,4.4vw,38px);font-weight:900;color:var(--navy);line-height:1.3}
+.sec-head h2 .hl{color:var(--orange2)}
+.sec-head p{margin:10px 0 0;color:var(--muted);font-weight:600;font-size:16.5px}
+.page-head{padding:44px 0 8px;text-align:center}
+.page-head h1{margin:0;font-size:clamp(29px,5vw,42px);font-weight:900;color:var(--navy)}
+.page-head p{color:var(--muted);font-weight:600;margin:8px auto 0;max-width:640px}
+
+/* Subjects */
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:16px}
+.subject-card{border:0;border-radius:var(--radius);padding:26px 14px 22px;color:#fff;text-align:center;
+  background:linear-gradient(150deg,var(--c1,#14336e),var(--c2,#0a1f44));box-shadow:var(--shadow);
+  transition:transform .18s,box-shadow .18s;min-height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.subject-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.subject-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,194,28,.16);border:1px solid rgba(255,194,28,.4);
+  display:grid;place-items:center;color:var(--yellow)}
+.subject-card b{font-size:17.5px;font-weight:800;line-height:1.35}
+
+/* Stats */
+.stats{margin-top:54px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:30px 14px;text-align:center}
+.stat+.stat{border-inline-start:1px solid var(--line)}
+.stat .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#fff3e0;color:var(--orange2);display:grid;place-items:center}
+.stat b{display:block;font-size:32px;font-weight:900;color:var(--navy);line-height:1.2}
+.stat span{color:var(--muted);font-weight:700}
+
+/* Teacher & course cards */
+.grid-teachers{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:20px}
+.grid-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.teacher-ava{background:linear-gradient(160deg,#eaf0fb,#fdf3e3);display:grid;place-items:end center;padding-top:18px}
+.teacher-ava svg{width:150px;height:150px}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;text-align:center}
+.card-body h3{margin:0;font-size:19px;font-weight:900;color:var(--navy);line-height:1.4}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#eef3fb;color:var(--navy3);font-weight:800;
+  font-size:13.5px;padding:4px 14px;border-radius:999px;align-self:center}
+.pill.orange{background:#fff3e0;color:var(--orange2)}
+.stars{color:var(--yellow);font-size:17px;letter-spacing:2px;line-height:1}
+.stars .off{color:#dbe3f0}
+.rating-num{color:var(--muted);font-weight:800;font-size:14px;letter-spacing:0}
+.meta-line{color:var(--muted);font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:7px}
+.card .btn{margin-top:auto}
+.course-cover{position:relative;height:158px;color:#fff;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(150deg,var(--c1,#14336e),var(--c2,#0a1f44))}
+.course-cover::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+  border:34px solid rgba(255,255,255,.07);inset-inline-end:-80px;top:-110px}
+.course-cover .big-ic{color:rgba(255,194,28,.92);position:relative;z-index:1}
+.cover-badge{position:absolute;top:14px;inset-inline-start:14px;z-index:2;background:var(--yellow);color:var(--navy2);
+  font-weight:900;font-size:13px;padding:4px 13px;border-radius:999px}
+.cover-grade{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
+.course-body{padding:17px 19px 19px;display:flex;flex-direction:column;gap:8px;flex:1}
+.course-body h3{margin:0;font-size:18px;font-weight:900;color:var(--navy);line-height:1.45}
+.teacher-mini{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:700;font-size:14.5px}
+.mini-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--orange),var(--orange2));
+  color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;flex-shrink:0}
+.course-meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-weight:700;font-size:14px}
+.course-meta span{display:inline-flex;align-items:center;gap:6px}
+.course-meta svg{color:var(--orange2)}
+.progress{height:10px;background:#e8eef8;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange2));border-radius:999px}
+.center-btn{text-align:center;margin-top:34px}
+
+/* Filter chips + search */
+.filter-bar{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:26px 0 30px}
+.chip{border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:800;font-size:14.5px;
+  padding:8px 18px;border-radius:999px;min-height:44px;transition:all .15s}
+.chip:hover{border-color:var(--orange);color:var(--orange2)}
+.chip.active{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:transparent;color:#fff;
+  box-shadow:0 8px 18px rgba(249,115,22,.3)}
+.search-box{max-width:520px;margin:24px auto 0;position:relative}
+.search-box input{width:100%;padding:14px 48px 14px 18px;border:2px solid var(--line);border-radius:14px;
+  font-size:16px;background:#fff;min-height:54px}
+.search-box input:focus{border-color:var(--orange);outline:none}
+.search-box svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.empty{text-align:center;padding:56px 20px;background:#fff;border:1.5px dashed #c9d6ec;border-radius:22px;color:var(--muted)}
+.empty>svg{margin:0 auto}
+.empty h3{color:var(--navy);margin:12px 0 6px;font-size:21px}
+.empty p{margin:0 auto 20px;max-width:460px;font-weight:600}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
+.faq-side h2{font-size:clamp(27px,4vw,37px);font-weight:900;color:var(--navy);margin:0 0 12px;line-height:1.35}
+.faq-side h2 .hl{color:var(--orange2)}
+.faq-side p{color:var(--muted);font-weight:600;margin:0 0 24px}
+.support-card{background:linear-gradient(150deg,var(--navy3),var(--navy2));color:#fff;border-radius:22px;padding:26px;box-shadow:var(--shadow-lg)}
+.support-card h3{margin:0 0 6px;font-size:20px}
+.support-card p{color:#c9d8f2;margin:0 0 18px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:13px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{width:100%;background:none;border:0;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 20px;font-weight:900;font-size:17px;color:var(--navy);text-align:start;min-height:60px}
+.faq-q .chev{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#fff3e0;color:var(--orange2);
+  display:grid;place-items:center;transition:transform .25s}
+.faq-item.open .faq-q{color:var(--orange2)}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 20px 20px;color:var(--muted);font-weight:600}
+.faq-item.open .faq-a{display:block}
+
+/* Footer */
+footer.site{margin-top:80px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#c9d8f2}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:38px;padding:58px 0 40px}
+footer.site h4{color:#fff;margin:0 0 16px;font-size:18px;font-weight:900}
+footer.site p{margin:0;font-weight:600;font-size:15px}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer.site ul a{display:inline-flex;align-items:center;min-height:38px;font-weight:600;padding:2px 0}
+footer.site ul a:hover{color:var(--yellow)}
+.footer-logo{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.footer-logo b{color:#fff;font-size:19px}
+.footer-logo>span:last-child>span{color:var(--yellow);font-weight:800;letter-spacing:4px;font-size:12.5px;display:block;line-height:1.1}
+.footer-logo .logo-mark{color:#fff}
+.contact-line{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px;min-height:40px}
+.contact-line svg{color:var(--yellow);flex-shrink:0}
+.copyright{border-top:1px solid rgba(255,255,255,.13);padding:20px 0 96px;text-align:center;font-weight:600;font-size:14.5px}
+.copyright b{color:var(--yellow)}
+
+/* WhatsApp float */
+.wa-float{position:fixed;inset-inline-start:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:70;display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;font-weight:900;
+  padding:13px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(20,140,70,.4);min-height:52px}
+.wa-float:hover{background:#1da851}
+
+/* Teacher page */
+.teacher-hero{margin-top:30px;border-radius:28px;color:#fff;padding:36px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;
+  background:radial-gradient(600px 300px at 90% -20%,rgba(255,194,28,.32),transparent 60%),linear-gradient(150deg,var(--navy3),var(--navy2));
+  box-shadow:var(--shadow-lg)}
+.teacher-hero .ava-ring{width:172px;height:172px;border-radius:50%;background:linear-gradient(160deg,#eaf0fb,#fdf3e3);
+  display:grid;place-items:end center;overflow:hidden;border:5px solid rgba(255,194,28,.75);flex-shrink:0}
+.teacher-hero .ava-ring svg{width:150px;height:150px}
+.teacher-hero h1{margin:0 0 6px;font-size:clamp(27px,4.6vw,40px);font-weight:900}
+.teacher-hero .bio{color:#d7e2f5;font-weight:600;max-width:640px;margin:8px 0 0}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-chips span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+  padding:6px 16px;font-weight:800;font-size:14.5px;display:inline-flex;gap:7px;align-items:center}
+.hero-chips svg{color:var(--yellow)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 26px}
+.tab{border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:900;font-size:15.5px;
+  padding:11px 24px;border-radius:14px;min-height:50px}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:var(--shadow)}
+.tab.active .cnt{color:var(--yellow)}
+.tab .cnt{color:var(--muted);font-size:13.5px}
+
+/* Course page */
+.back-link{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--navy3);min-height:44px;margin-top:22px}
+.back-link:hover{color:var(--orange2)}
+.course-banner{position:relative;overflow:hidden;border-radius:28px;color:#fff;padding:44px 38px;margin-top:8px;
+  background:radial-gradient(700px 340px at 88% -20%,rgba(255,194,28,.34),transparent 60%),linear-gradient(150deg,var(--c1,#14336e),var(--c2,#061633));
+  box-shadow:var(--shadow-lg)}
+.course-banner .wm{position:absolute;inset-inline-end:26px;bottom:-26px;color:rgba(255,255,255,.13)}
+.course-banner h1{margin:14px 0 8px;font-size:clamp(26px,4.6vw,40px);font-weight:900;line-height:1.35;max-width:760px;position:relative}
+.course-banner .desc{color:#d7e2f5;font-weight:600;max-width:700px;margin:0;position:relative}
+.banner-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative}
+.banner-meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+  padding:6px 16px;font-weight:800;font-size:14.5px;display:inline-flex;gap:7px;align-items:center}
+.banner-meta svg{color:var(--yellow)}
+.course-layout{display:grid;grid-template-columns:1fr 348px;gap:26px;align-items:start;margin-top:30px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px}
+.lesson-row{display:flex;align-items:center;gap:15px;padding:15px 14px;border:1px solid var(--line);border-radius:16px;
+  margin-bottom:11px;background:#fff;width:100%;text-align:start;transition:border-color .15s,background .15s}
+.lesson-row:hover{border-color:var(--orange)}
+.lesson-num{width:44px;height:44px;border-radius:13px;background:#eef3fb;color:var(--navy);font-weight:900;
+  display:grid;place-items:center;flex-shrink:0;font-size:16px}
+.lesson-row.done .lesson-num{background:#e6f7ec;color:var(--green)}
+.lesson-info{flex:1;min-width:0}
+.lesson-info b{display:block;color:var(--navy);font-size:16px;line-height:1.45}
+.lesson-info span{color:var(--muted);font-size:13.5px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.lesson-state{flex-shrink:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:#fff3e0;color:var(--orange2)}
+.lesson-row.locked .lesson-state{background:#eef1f7;color:#93a3bd}
+.lesson-row.done .lesson-state{background:#e6f7ec;color:var(--green)}
+.charge-card{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow-lg);overflow:hidden}
+.charge-head{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:20px 24px}
+.charge-head h3{margin:0;font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px}
+.charge-head p{margin:4px 0 0;font-weight:600;color:#fff3e0;font-size:14.5px}
+.charge-body{padding:22px 24px 24px;display:grid;gap:14px}
+.field label{display:block;font-weight:800;color:var(--navy);margin-bottom:7px;font-size:15px}
+.field input,.field select,.field textarea{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:13px;
+  font-size:16px;background:#fbfcfe;min-height:52px;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);outline:none;background:#fff}
+.info-note{background:#fff8e6;border:1.5px dashed var(--yellow);border-radius:14px;padding:13px 16px;
+  font-weight:700;font-size:14.5px;color:#7a5b00}
+.info-note code{background:#fff;border:1px solid #f0d98c;border-radius:7px;padding:1px 9px;font-weight:900;color:var(--navy);direction:ltr;display:inline-block}
+.form-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:var(--red);font-weight:800;
+  border-radius:13px;padding:12px 16px;font-size:14.5px}
+.form-error.show{display:block}
+.activated-box{text-align:center;padding:8px 0}
+.activated-box .big-check{width:72px;height:72px;border-radius:50%;background:#e6f7ec;color:var(--green);
+  display:grid;place-items:center;margin:0 auto 14px}
+.activated-box h4{margin:0 0 6px;color:var(--navy);font-size:20px}
+.activated-box p{margin:0 0 16px;color:var(--muted);font-weight:600}
+.qa-item{border:1px solid var(--line);border-radius:16px;padding:17px 19px;margin-bottom:12px;background:#fbfcfe}
+.qa-item .q{font-weight:900;color:var(--navy);display:flex;gap:9px}
+.qa-item .q svg{color:var(--orange2);flex-shrink:0;margin-top:3px}
+.qa-item .a{color:var(--muted);font-weight:600;margin:8px 0 0;padding-inline-start:33px}
+.qa-item .who{font-size:13px;color:#93a3bd;font-weight:700;padding-inline-start:33px;margin-top:5px}
+
+/* Auth */
+.auth-wrap{max-width:620px;margin:44px auto 0}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);padding:38px 36px}
+.auth-card .logo-mark{margin:0 auto 16px;width:58px;height:58px;font-size:32px;border-radius:16px}
+.auth-card h1{text-align:center;margin:0;color:var(--navy);font-size:29px;font-weight:900}
+.auth-card .sub{text-align:center;color:var(--muted);font-weight:600;margin:8px 0 28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-grid .full{grid-column:1/-1}
+.auth-switch{text-align:center;margin-top:22px;font-weight:700;color:var(--muted)}
+.auth-switch a{color:var(--orange2);font-weight:900;padding:6px 2px}
+.session-note{text-align:center;color:#93a3bd;font-weight:600;font-size:13.5px;margin-top:16px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:34px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px;text-align:center}
+.contact-card .ic{width:62px;height:62px;border-radius:18px;background:#fff3e0;color:var(--orange2);display:grid;place-items:center;margin:0 auto 14px}
+.contact-card h3{margin:0 0 6px;color:var(--navy)}
+.contact-card p{margin:0 0 18px;color:var(--muted);font-weight:600}
+.ltr{direction:ltr;unicode-bidi:embed}
+
+/* Modal + toast */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,22,51,.62);backdrop-filter:blur(4px);z-index:90;
+  display:none;place-items:center;padding:18px}
+.modal-overlay.open{display:grid}
+.modal{background:#fff;border-radius:24px;width:min(620px,100%);max-height:88vh;overflow:auto;box-shadow:var(--shadow-lg)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px 0}
+.modal-head h3{margin:0;color:var(--navy);font-size:20px;font-weight:900;line-height:1.4}
+.modal-body{padding:18px 24px 26px}
+.player{border-radius:18px;background:radial-gradient(500px 260px at 80% -10%,rgba(255,194,28,.35),transparent 60%),
+  linear-gradient(150deg,var(--navy3),var(--navy2));color:#fff;text-align:center;padding:44px 22px;margin-bottom:18px}
+.player .play-circle{width:84px;height:84px;border-radius:50%;background:linear-gradient(140deg,var(--yellow),var(--orange2));
+  display:grid;place-items:center;margin:0 auto 16px;color:#fff;box-shadow:0 16px 34px rgba(249,115,22,.45)}
+.player b{font-size:19px;display:block}
+.player span{color:#c9d8f2;font-weight:700}
+.quiz-q{font-weight:900;color:var(--navy);font-size:17.5px;margin:20px 0 12px}
+.quiz-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:#fbfcfe;border:2px solid var(--line);
+  border-radius:14px;padding:13px 16px;margin-bottom:10px;font-weight:800;color:var(--ink);min-height:52px}
+.quiz-opt:hover{border-color:var(--orange)}
+.quiz-opt.selected{border-color:var(--orange);background:#fff7ec}
+.quiz-opt.correct{border-color:var(--green);background:#e9f9ef}
+.quiz-opt.wrong{border-color:var(--red);background:#fef2f2}
+.quiz-score{text-align:center;padding:14px 0 4px}
+.quiz-score b{font-size:44px;color:var(--navy);display:block;line-height:1.2}
+.toast{position:fixed;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;
+  margin-inline:auto;width:fit-content;max-width:min(92vw,560px);z-index:100;background:var(--navy);color:#fff;
+  font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transform:translateY(14px);transition:all .3s;text-align:center}
+.toast.show{opacity:1;transform:none}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+
+/* Responsive */
+@media(max-width:1020px){
+  nav.main{display:none}
+  .menu-btn{display:grid}
+  .faq-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .course-layout{grid-template-columns:1fr}
+  .charge-card{position:static;order:-1}
+}
+@media(max-width:640px){
+  .container{width:calc(100% - 28px)}
+  .header-actions .btn{display:none}
+  .user-name{display:none}
+  .hero{padding:50px 18px 46px;border-radius:24px;margin-top:16px}
+  .hero-btns .btn{flex:1 1 100%;max-width:340px}
+  .subjects-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .subject-card{min-height:122px;padding:20px 10px 16px}
+  .subject-card b{font-size:15.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .grid-teachers{grid-template-columns:repeat(2,1fr);gap:13px}
+  .teacher-ava svg{width:104px;height:104px}
+  .card-body{padding:14px 12px 16px}
+  .card-body h3{font-size:16px}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .teacher-hero{padding:28px 22px;justify-content:center;text-align:center}
+  .hero-chips{justify-content:center}
+  .course-banner{padding:32px 22px}
+  .panel{padding:18px 14px}
+  .auth-card{padding:30px 20px}
+  .form-grid{grid-template-columns:1fr}
+  .wa-float{padding:12px 17px;font-size:14.5px}
+  .tabs .tab{flex:1;padding:11px 10px;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="container header-in">
+    <a class="logo" href="#/" aria-label="BECKHAM ONLINE - الرئيسية">
+      <span class="logo-mark">B</span>
+      <span class="logo-text"><b>BECKHAM</b><span>ONLINE</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="التنقل الرئيسي">
+      <a href="#/" data-nav="home">الرئيسية</a>
+      <a href="#/courses" data-nav="courses">المواد</a>
+      <a href="#/teachers" data-nav="teachers">المدرسين</a>
+      <a href="#/contact" data-nav="contact">تواصل معنا</a>
+    </nav>
+    <div class="header-actions" id="headerActions"></div>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false"></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="container">
+      <a href="#/">الرئيسية</a>
+      <a href="#/courses">المواد</a>
+      <a href="#/teachers">المدرسين</a>
+      <a href="#/contact">تواصل معنا</a>
+      <div id="mobileAuth"></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark">B</span>
+          <span><b>BECKHAM</b><span>ONLINE</span></span>
+        </div>
+        <p>منصة تعليمية أونلاين لطلاب الثانوية العامة: حصص مسجلة، امتحانات وواجبات، ومتابعة مستمرة مع نخبة من المدرسين في كل المواد.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#/">الرئيسية</a></li>
+          <li><a href="#/courses">المواد والمسارات</a></li>
+          <li><a href="#/teachers">المدرسين</a></li>
+          <li><a href="#/my-courses">مساراتي</a></li>
+          <li><a href="#/login">تسجيل الدخول</a></li>
+          <li><a href="#/register">إنشاء حساب</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>المواد</h4>
+        <ul id="footerSubjects"></ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <div class="contact-line" id="footerWa"></div>
+        <div class="contact-line" id="footerPhone"></div>
+        <p>الدعم الفني متاح يومياً للرد على استفساراتك ومساعدتك في شراء وشحن أكواد المسارات.</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 <b>BECKHAM ONLINE</b> — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="تواصل مع الدعم الفني على واتساب"></a>
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= Icons ================= */
+var ICONS = {
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  languages:'<path d="M4 5h9"/><path d="M8.5 3v2c0 4.2-2.6 7.8-6 9.5"/><path d="M5.5 8.5c1.6 3 4.6 5.6 8 6.5"/><path d="M12.5 21l4-9 4 9"/><path d="M14 17.5h5"/>',
+  atom:'<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>',
+  flask:'<path d="M10 2.5v6L4.6 19.6A2 2 0 0 0 6.4 22.5h11.2a2 2 0 0 0 1.8-2.9L14 8.5v-6"/><path d="M8.5 2.5h7"/><path d="M7.2 15h9.6"/>',
+  dna:'<path d="M7 3c0 5 10 5 10 9S7 16 7 21"/><path d="M17 3c0 5-10 5-10 9s10 4 10 9"/><path d="M8.5 6.5h7M8.5 17.5h7M9.5 12h5"/>',
+  calculator:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
+  landmark:'<path d="M3 21h18"/><path d="M5 18h14"/><path d="M6.5 18v-7M10.2 18v-7M13.8 18v-7M17.5 18v-7"/><path d="M12 3 3.5 8h17z"/>',
+  globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5s1.4-6.9 4.2-9.5z"/>',
+  bulb:'<path d="M9 18h6M10 21.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.3 2.2h4.6c.2-.9.6-1.6 1.3-2.2A6 6 0 0 0 12 3z"/>',
+  heart:'<path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2z"/><path d="M6 12h4l1.5-3 2 5L15 12h3"/>',
+  lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 15.5v2"/>',
+  play:'<path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8z" fill="currentColor" stroke="none"/>',
+  video:'<rect x="2.5" y="5.5" width="13" height="13" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>',
+  file:'<path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5"/><path d="M9 13h6M9 17h6"/>',
+  message:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/>',
+  clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/>',
+  users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 20c.8-3.2 3.2-5 6.2-5s5.4 1.8 6.2 5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M18.4 15.4c1.6.8 2.6 2.3 3 4.6"/>',
+  grad:'<path d="M12 4 2.5 8.5 12 13l9.5-4.5z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2"/><path d="M21.5 8.5V15"/>',
+  eye:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3.2"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.8 14 7 21.5l5-2.8 5 2.8L15.2 14"/><path d="M12 6.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L9.1 8.3l2-.3z" fill="currentColor" stroke="none"/>',
+  check:'<path d="M4 12.5 9.5 18 20 6.5"/>',
+  chev:'<path d="M5 9.5 12 16.5 19 9.5"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  phone:'<path d="M5 3.5h4l1.8 5-2.4 1.8a13 13 0 0 0 5.3 5.3l1.8-2.4 5 1.8v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/>',
+  send:'<path d="M21 3 10.5 13.5"/><path d="M21 3 14 21l-3.5-7.5L3 10z"/>',
+  shield:'<path d="M12 3 5 5.5v5.7c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.5z"/><path d="M9 11.8l2.2 2.2L15.5 9.7"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.2 16.2"/>',
+  logout:'<path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13A1.5 1.5 0 0 1 18.5 20H15"/><path d="M10 8l-4 4 4 4M6.5 12H15"/>',
+  spark:'<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8z"/>',
+  key:'<circle cx="8" cy="15.5" r="4.5"/><path d="M11.3 12.2 20.5 3M16.5 7l3 3M13.8 9.7l2.4 2.4"/>',
+  arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>'
+};
+function icon(name, size){
+  size = size || 22;
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
+}
+/* ================= Data ================= */
+var WA_NUMBER = "201220763632";
+var WA_DISPLAY = "01220763632";
+var SUPABASE_URL = "https://uhrjpehawouhmstvpque.supabase.co";
+var SUPABASE_KEY = "sb_publishable_i-CbHOiVVAB0AhNnCadCAg_rE-1vfHo";
+var SESSION_KEY = "beckham-online-session";
+var GRADES = {1:"الصف الأول الثانوي",2:"الصف الثاني الثانوي",3:"الصف الثالث الثانوي"};
+var GRADE_SHORT = {1:"١ث",2:"٢ث",3:"٣ث"};
+
+var SUBJECTS = [
+  {id:"arabic",     name:"اللغة العربية",    icon:"book",       c1:"#17407c", c2:"#0a1f44"},
+  {id:"english",    name:"اللغة الإنجليزية", icon:"languages",  c1:"#1b4a8a", c2:"#0d2a57"},
+  {id:"physics",    name:"الفيزياء",         icon:"atom",       c1:"#123a75", c2:"#081c3f"},
+  {id:"chemistry",  name:"الكيمياء",         icon:"flask",      c1:"#1e4f8f", c2:"#0c2c5c"},
+  {id:"biology",    name:"الأحياء",          icon:"dna",        c1:"#16406e", c2:"#092449"},
+  {id:"math",       name:"الرياضيات",        icon:"calculator", c1:"#1a4480", c2:"#0a2650"},
+  {id:"history",    name:"التاريخ",          icon:"landmark",   c1:"#143a70", c2:"#0a2148"},
+  {id:"geography",  name:"الجغرافيا",        icon:"globe",      c1:"#1d4c86", c2:"#0d2e5a"},
+  {id:"philosophy", name:"الفلسفة",          icon:"bulb",       c1:"#173f78", c2:"#0b2450"},
+  {id:"psychology", name:"علم النفس",        icon:"heart",      c1:"#1b4784", c2:"#0e2c58"},
+  {id:"french",     name:"اللغة الفرنسية",   icon:"languages",  c1:"#123c74", c2:"#09234a"},
+  {id:"german",     name:"اللغة الألمانية",  icon:"languages",  c1:"#1e4f8f", c2:"#0c2c5c"},
+  {id:"integrated", name:"العلوم المتكاملة", icon:"flask",      c1:"#16406e", c2:"#092449"},
+  {id:"english-en", name:"English",          icon:"languages",  c1:"#1b4a8a", c2:"#0d2a57"},
+  {id:"physics-en", name:"Physics",          icon:"atom",       c1:"#123a75", c2:"#081c3f"},
+  {id:"chemistry-en",name:"Chemistry",       icon:"flask",      c1:"#1e4f8f", c2:"#0c2c5c"},
+  {id:"biology-en", name:"Biology",          icon:"dna",        c1:"#16406e", c2:"#092449"},
+  {id:"math-en",    name:"Math",             icon:"calculator", c1:"#1a4480", c2:"#0a2650"}
+];
+function subjectById(id){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i]; return SUBJECTS[0]; }
+
+var TEACHERS = [
+  {id:"t-arabic",     name:"أستاذ محمود عبد الرحمن", subject:"arabic",      style:"m", rating:4.9, suit:"#14336e", skin:"#f2c79b", hair:"#2b2118"},
+  {id:"t-english",    name:"أستاذة هالة مصطفى",      subject:"english",     style:"h", rating:4.8, suit:"#7c3aed", skin:"#f6cfab", hair:"#5b3a6e"},
+  {id:"t-physics",    name:"أستاذ كريم الشناوي",     subject:"physics",     style:"m", rating:5.0, suit:"#0f766e", skin:"#eab98c", hair:"#1c1c22"},
+  {id:"t-chemistry",  name:"أستاذة دينا عادل",       subject:"chemistry",   style:"f", rating:4.9, suit:"#be185d", skin:"#f6cfab", hair:"#3a2415"},
+  {id:"t-biology",    name:"أستاذ يوسف حمدي",        subject:"biology",     style:"m", rating:4.9, suit:"#166534", skin:"#f2c79b", hair:"#241a12"},
+  {id:"t-math",       name:"أستاذ سامح رجب",         subject:"math",        style:"m", rating:4.8, suit:"#9a3412", skin:"#e8b184", hair:"#191920"},
+  {id:"t-history",    name:"أستاذة منى الشريف",      subject:"history",     style:"h", rating:4.7, suit:"#854d0e", skin:"#f6cfab", hair:"#6d4c1f"},
+  {id:"t-geography",  name:"أستاذ طارق إبراهيم",     subject:"geography",   style:"m", rating:4.7, suit:"#155e75", skin:"#f2c79b", hair:"#2e2620"},
+  {id:"t-philosophy", name:"أستاذة رنا خليل",        subject:"philosophy",  style:"f", rating:4.8, suit:"#6d28d9", skin:"#f8d7b8", hair:"#241631"},
+  {id:"t-psychology", name:"أستاذ عمر فاروق",        subject:"psychology",  style:"m", rating:4.8, suit:"#334155", skin:"#eab98c", hair:"#1c1c22"},
+  {id:"t-french",     name:"أستاذة سارة نبيل",       subject:"french",      style:"f", rating:4.9, suit:"#b91c1c", skin:"#f8d7b8", hair:"#4a2c14"},
+  {id:"t-german",     name:"أستاذ أحمد زيدان",       subject:"german",      style:"m", rating:4.7, suit:"#3f3f46", skin:"#f2c79b", hair:"#26221e"},
+  {id:"t-integrated", name:"أستاذة نورهان سامي",     subject:"integrated",  style:"h", rating:4.8, suit:"#0e7490", skin:"#f6cfab", hair:"#155e75"},
+  {id:"t-english-en", name:"أستاذة مريم عادل",       subject:"english-en",  style:"f", rating:4.8, suit:"#1d4ed8", skin:"#f8d7b8", hair:"#33200f"},
+  {id:"t-physics-en", name:"أستاذ حسام الدين علي",   subject:"physics-en",  style:"m", rating:4.9, suit:"#111827", skin:"#e8b184", hair:"#141419"},
+  {id:"t-chemistry-en",name:"أستاذة آية محمود",      subject:"chemistry-en",style:"h", rating:4.8, suit:"#9d174d", skin:"#f6cfab", hair:"#7e1d4d"},
+  {id:"t-biology-en", name:"أستاذ وليد حسن",         subject:"biology-en",  style:"m", rating:4.7, suit:"#365314", skin:"#f2c79b", hair:"#2b2118"},
+  {id:"t-math-en",    name:"أستاذة إنجي سامح",       subject:"math-en",     style:"f", rating:4.9, suit:"#c2410c", skin:"#f8d7b8", hair:"#3a2415"}
+];
+function teacherById(id){ for(var i=0;i<TEACHERS.length;i++) if(TEACHERS[i].id===id) return TEACHERS[i]; return TEACHERS[0]; }
+function teacherBio(t){
+  var s = subjectById(t.subject).name;
+  return "مدرس "+s+" للمرحلة الثانوية، بيشرح بأسلوب مبسط وخرائط ذهنية مع تدريبات وامتحانات إلكترونية بعد كل محاضرة عشان تثبّت المعلومة وتقيس مستواك أول بأول.";
+}
+
+/* Course titles per subject: [grade1, grade2, grade3] */
+var TOPICS = {
+  "arabic":      ["النحو والبلاغة من الصفر | ١ث","الأدب والنصوص والقراءة | ٢ث","المحاضرة الأولى: نحو | ٣ث"],
+  "english":     ["Grammar & Vocabulary | ١ث","Units 1–6 شرح وتدريب | ٢ث","Grammar & Vocabulary | ٣ث"],
+  "physics":     ["القياس والحركة | ١ث","الموجات والضوء | ٢ث","الفصل الأول: التيار الكهربي | ٣ث"],
+  "chemistry":   ["التركيب الذري والجدول الدوري | ١ث","الكيمياء الحرارية | ٢ث","الباب الأول: العناصر الانتقالية | ٣ث"],
+  "biology":     ["الخلية والتركيب والوظيفة | ١ث","تصنيف الكائنات الحية | ٢ث","الباب الثاني: الهرمونات | ٣ث"],
+  "math":        ["الجبر وحساب المثلثات | ١ث","التفاضل والتكامل | ٢ث","التفاضل والتكامل | ٣ث"],
+  "history":     ["حضارة مصر الفرعونية | ١ث","مصر والعالم القديم | ٢ث","تاريخ مصر الحديث والمعاصر | ٣ث"],
+  "geography":   ["مدخل إلى علم الجغرافيا | ١ث","جغرافية مصر والوطن العربي | ٢ث","الجغرافيا السياسية | ٣ث"],
+  "philosophy":  ["مدخل إلى الفلسفة | ١ث","الفلسفة والمنطق | ٢ث","الفلسفة والمنطق | ٣ث"],
+  "psychology":  ["مدخل إلى علم النفس | ١ث","العمليات المعرفية | ٢ث","علم النفس والاجتماع | ٣ث"],
+  "french":      ["Les bases du français | ١ث","Grammaire et vocabulaire | ٢ث","Révision complète | ٣ث"],
+  "german":      ["Deutsch von Anfang an | ١ث","Grammatik und Wortschatz | ٢ث","Prüfungsvorbereitung | ٣ث"],
+  "integrated":  ["العلوم المتكاملة: الترم الأول | ١ث","العلوم المتكاملة: الترم الثاني | ٢ث","مراجعة العلوم المتكاملة | ٣ث"],
+  "english-en":  ["English Skills | 1st Secondary","English Skills | 2nd Secondary","English Final Revision | 3rd Secondary"],
+  "physics-en":  ["Mechanics Basics | 1st Secondary","Waves & Optics | 2nd Secondary","Electric Current | 3rd Secondary"],
+  "chemistry-en":["Atomic Structure | 1st Secondary","Thermochemistry | 2nd Secondary","Transition Elements | 3rd Secondary"],
+  "biology-en":  ["Cell Biology | 1st Secondary","Classification | 2nd Secondary","Hormones | 3rd Secondary"],
+  "math-en":     ["Algebra & Trigonometry | 1st Secondary","Calculus | 2nd Secondary","Calculus | 3rd Secondary"]
+};
+var REVIEW_SUBJECTS = ["arabic","english","physics","chemistry","biology","math"];
+
+var LESSON_TEMPLATES = [
+  "مقدمة المسار وخطة المذاكرة",
+  "المحاضرة الأولى: الأساسيات",
+  "المحاضرة الثانية: شرح تفصيلي",
+  "المحاضرة الثالثة: تدريبات محلولة",
+  "المحاضرة الرابعة: أهم الأفكار والتريكات",
+  "المحاضرة الخامسة: أسئلة امتحانات سابقة",
+  "المحاضرة السادسة: أخطاء شائعة وتصحيحها",
+  "المحاضرة السابعة: مراجعة شاملة",
+  "المحاضرة الثامنة: تدريب مكثف",
+  "المحاضرة التاسعة: خرائط ذهنية وتلخيص",
+  "المحاضرة العاشرة: محاكاة امتحان",
+  "حصة الأسئلة والإجابات"
+];
+var SPECIAL_LESSONS = {
+  "biology-g3": ["مقدمة: الغدد الصماء والهرمونات","الغدة النخامية: سيدة الغدد","الغدة الدرقية وجارات الدرقية","الغدتان الكظريتان والأدرينالين","البنكرياس: الإنسولين والجلوكاجون","الغدد التناسلية والهرمونات الجنسية","التنسيق الهرموني وأمثلة تطبيقية","أسئلة امتحانات على الباب الثاني","مراجعة ليلة الامتحان: الهرمونات"],
+  "arabic-g3": ["المحاضرة الأولى: نحو — أسلوب الاستثناء","المحاضرة الثانية: أسلوب التعجب","المحاضرة الثالثة: أسلوب المدح والذم","المحاضرة الرابعة: اسم الفاعل واسم المفعول","المحاضرة الخامسة: صيغ المبالغة","المحاضرة السادسة: اسم التفضيل","المحاضرة السابعة: كم الاستفهامية والخبرية","تدريبات نحو شاملة من الامتحانات","مراجعة النحو في حصة واحدة"],
+  "physics-g3": ["التيار الكهربي وقانون أوم","المقاومة الكهربية والعوامل المؤثرة","توصيل المقاومات على التوالي والتوازي","قانونا كيرشوف","القدرة الكهربية والطاقة","أجهزة القياس: الأميتر والفولتميتر","مسائل امتحانات على الفصل الأول","مراجعة الفصل الأول"],
+  "chemistry-g3": ["العناصر الانتقالية: الخواص العامة","الحديد ومركباته","النحاس والخارصين","السبائك واستخداماتها","أسئلة امتحانات على الباب الأول","مراجعة الباب الأول"],
+  "math-g3": ["نهايات الدوال","الاشتقاق وقواعده","تطبيقات على المشتقة الأولى","القيم العظمى والصغرى","التكامل غير المحدد","التكامل المحدد وتطبيقاته","مسائل امتحانات شاملة","مراجعة ليلة الامتحان"],
+  "english-g3": ["Unit 1: Vocabulary","Unit 1: Grammar — Present Perfect","Unit 2: Vocabulary","Unit 2: Grammar — Past Perfect","Reading Skills","Writing: Essay & Paragraph","Translation Skills","Final Revision"]
+};
+var EXAM_TEMPLATES = [
+  {title:"كويز المحاضرة الأولى", questions:10, minutes:15, kind:"كويز"},
+  {title:"كويز المحاضرة الثانية", questions:10, minutes:15, kind:"كويز"},
+  {title:"واجب الأسبوع الأول", questions:20, minutes:30, kind:"واجب"},
+  {title:"كويز المحاضرة الثالثة والرابعة", questions:15, minutes:20, kind:"كويز"},
+  {title:"امتحان شامل على المسار", questions:40, minutes:60, kind:"امتحان شامل"},
+  {title:"امتحان محاكاة ليلة الامتحان", questions:45, minutes:90, kind:"امتحان شامل"}
+];
+
+function buildLessons(courseId, seed){
+  var titles = SPECIAL_LESSONS[courseId];
+  if(!titles){
+    var count = 8 + (seed % 4);
+    titles = LESSON_TEMPLATES.slice(0, count);
+  }
+  return titles.map(function(t, i){
+    return {title:t, minutes: 32 + ((seed * 7 + i * 11) % 48)};
+  });
+}
+var COURSES = [];
+TEACHERS.forEach(function(t, ti){
+  [1,2,3].forEach(function(g){
+    var id = t.subject + "-g" + g;
+    COURSES.push({
+      id:id, teacherId:t.id, subject:t.subject, grade:g,
+      title: TOPICS[t.subject][g-1],
+      rating: Math.max(4.5, Math.min(5, t.rating - ((ti + g) % 3) * 0.1)),
+      lessons: buildLessons(id, ti * 3 + g),
+      exams: EXAM_TEMPLATES,
+      desc:"مسار متكامل في "+subjectById(t.subject).name+" لطلاب "+GRADES[g]+" مع "+t.name+": شرح مبسط بالفيديو، تدريبات محلولة، وكويزات وامتحانات إلكترونية بعد كل محاضرة."
+    });
+  });
+  if(REVIEW_SUBJECTS.indexOf(t.subject) >= 0){
+    var rid = t.subject + "-review";
+    COURSES.push({
+      id:rid, teacherId:t.id, subject:t.subject, grade:3,
+      title:"مراجعة ليلة الامتحان | "+subjectById(t.subject).name+" ٣ث",
+      rating: Math.min(5, t.rating),
+      lessons: buildLessons(rid, ti + 5),
+      exams: EXAM_TEMPLATES,
+      desc:"مراجعة نهائية مركزة في "+subjectById(t.subject).name+" للصف الثالث الثانوي: أهم الأفكار، أسئلة الامتحانات السابقة، وخرائط ذهنية للمنهج كله قبل ليلة الامتحان."
+    });
+  }
+});
+function courseById(id){ for(var i=0;i<COURSES.length;i++) if(COURSES[i].id===id) return COURSES[i]; return COURSES[0]; }
+function teacherCourses(tid){ return COURSES.filter(function(c){ return c.teacherId===tid; }); }
+function teacherLessonCount(tid){
+  return teacherCourses(tid).reduce(function(s,c){ return s + c.lessons.length; }, 0);
+}
+
+/* Mini-quiz question bank (3 questions per subject) */
+var QUIZ_BANK = {
+  arabic:[["الفاعل في الجملة الفعلية يكون دائماً:",["منصوباً","مرفوعاً","مجروراً","مجزوماً"],1],
+          ["«كان» وأخواتها ترفع الاسم و:",["ترفع الخبر","تنصب الخبر","تجر الخبر","تجزم الخبر"],1],
+          ["المفعول به يكون:",["مرفوعاً","مجروراً","منصوباً","مبنياً"],2]],
+  english:[["She ___ to school every day.",["go","goes","going","gone"],1],
+           ["The past simple of “go” is:",["goed","went","gone","goes"],1],
+           ["The synonym of “happy” is:",["sad","angry","glad","tired"],2]],
+  physics:[["وحدة قياس شدة التيار الكهربي هي:",["الفولت","الأوم","الأمبير","الوات"],2],
+           ["قانون أوم ينص على أن:",["V = I × R","V = I / R","I = V × R","R = V × I"],0],
+           ["تزداد المقاومة الكهربية للسلك بزيادة:",["مساحة مقطعه","طوله","درجة حرارته المنخفضة","شدة التيار"],1]],
+  chemistry:[["الرمز الكيميائي لعنصر الحديد هو:",["Ir","Fe","F","Pb"],1],
+             ["العدد الذري للعنصر يساوي عدد:",["النيوترونات","البروتونات","الإلكترونات في الغلاف الأخير","النظائر"],1],
+             ["قيمة pH للمحلول الحمضي تكون:",["أكبر من 7","تساوي 7","أقل من 7","تساوي صفراً دائماً"],2]],
+  biology:[["الهرمون المسؤول عن خفض مستوى السكر في الدم هو:",["الجلوكاجون","الأدرينالين","الإنسولين","الثيروكسين"],2],
+           ["تُلقَّب الغدة النخامية بـ:",["سيدة الغدد","الغدة الصماء الكبرى","غدة الطوارئ","الغدة الدرقية"],0],
+           ["يُفرز هرمون الأدرينالين من:",["البنكرياس","الغدة الدرقية","الغدتين الكظريتين","الغدة النخامية"],2]],
+  math:[["مشتقة الدالة س² بالنسبة إلى س هي:",["س","٢س","س²","٢"],1],
+        ["تكامل ٢س بالنسبة إلى س يساوي:",["٢س² + ث","س² + ث","س + ث","٢ + ث"],1],
+        ["نهاية (س² − ١) ÷ (س − ١) عندما س ← ١ تساوي:",["١","٢","٠","غير موجودة"],1]],
+  history:[["قائد ثورة ١٩١٩ في مصر هو:",["أحمد عرابي","سعد زغلول","مصطفى كامل","محمد فريد"],1],
+           ["افتُتحت قناة السويس للملاحة عام:",["١٨٦٩","١٨٨٢","١٩٥٦","١٨٠٥"],0],
+           ["يُعتبر مؤسس مصر الحديثة:",["الخديوي إسماعيل","محمد علي باشا","السلطان حسين كامل","عباس حلمي الثاني"],1]],
+  geography:[["أطول أنهار العالم هو:",["الأمازون","النيل","المسيسيبي","اليانجتسي"],1],
+             ["يمر خط الاستواء بـ:",["شمال الكرة الأرضية","منتصف الكرة الأرضية","جنوب الكرة الأرضية","القطب الشمالي"],1],
+             ["أكبر قارات العالم مساحة هي:",["أفريقيا","أمريكا الشمالية","آسيا","أوروبا"],2]],
+  philosophy:[["أول فيلسوف يوناني هو:",["سقراط","أفلاطون","طاليس","أرسطو"],2],
+              ["يُلقَّب أرسطو بـ:",["المعلم الأول","أبو الفلسفة","فيلسوف الشك","حكيم أثينا"],0],
+              ["يدرس علم المنطق:",["الجمال","الاستدلال الصحيح","النفس البشرية","المجتمع"],1]],
+  psychology:[["مؤسس مدرسة التحليل النفسي هو:",["بافلوف","فرويد","واطسون","بياجيه"],1],
+              ["التعلم هو تغير شبه دائم في:",["الشكل","السلوك","الطول","الوزن"],1],
+              ["الذاكرة قصيرة المدى تحتفظ بالمعلومات لمدة:",["سنوات","ثوانٍ إلى دقائق","أيام","شهور"],1]],
+  french:[["كلمة «Bonjour» تعني:",["شكراً","مرحباً / صباح الخير","إلى اللقاء","من فضلك"],1],
+          ["كلمة «Merci» تعني:",["نعم","لا","شكراً","آسف"],2],
+          ["«Je suis» تعني:",["أنا أكون","أنت تكون","هو يكون","نحن نكون"],0]],
+  german:[["كلمة «Danke» تعني:",["مرحباً","شكراً","إلى اللقاء","من فضلك"],1],
+          ["«Guten Morgen» تعني:",["مساء الخير","تصبح على خير","صباح الخير","أهلاً وسهلاً"],2],
+          ["«Ich bin» تعني:",["أنا أكون","أنت تكون","هي تكون","هم يكونون"],0]],
+  integrated:[["وحدة قياس الطاقة هي:",["النيوتن","الجول","الوات","الباسكال"],1],
+              ["وحدة البناء والوظيفة في الكائن الحي هي:",["النسيج","العضو","الخلية","الجهاز"],2],
+              ["الصيغة الكيميائية للماء هي:",["CO₂","H₂O","O₂","NaCl"],1]]
+};
+function quizFor(subject){
+  var base = subject.replace("-en","");
+  return QUIZ_BANK[base] || QUIZ_BANK.integrated;
+}
+
+var SAMPLE_QA = [
+  {q:"الحصص بتفضل متاحة لحد امتى بعد شحن الكود؟", a:"الحصص والامتحانات بتفضل متاحة على حسابك طول السنة الدراسية، وتقدر تعيد مشاهدة أي حصة في أي وقت.", who:"إدارة المنصة"},
+  {q:"هل في واجب بعد كل محاضرة؟", a:"أيوه، بعد كل محاضرة هتلاقي كويز قصير وواجب في تبويب «امتحانات وواجبات» عشان تثبّت المعلومة.", who:"إدارة المنصة"}
+];
+var FAQ = [
+  {q:"ازاي اشتري مسار؟", a:"اختار المسار اللي عايزه من صفحة المواد أو صفحة المدرس، وبعدين اضغط زر «شراء كود» في صفحة المسار، هيفتح لك واتساب على رقم "+WA_DISPLAY+" برسالة جاهزة، وهنبعت لك كود التفعيل بعد إتمام الشراء."},
+  {q:"ازاي اشحن كود المسار؟", a:"سجّل دخولك الأول، وبعدين افتح صفحة المسار واكتب الكود في خانة «شحن المسار» واضغط «شحن»، وهتتفتح الحصص والامتحانات على طول."},
+  {q:"ازاي اشوف مساراتي المشحونة؟", a:"بعد تسجيل الدخول اضغط «مساراتي» من أعلى الصفحة، هتلاقي كل المسارات اللي فعّلتها ونسبة تقدمك في كل مسار."}
+];
+/* ================= State ================= */
+var currentUser = null;
+var session = null;
+var userQuestions = [];
+var state = {
+  courseSubject:"all", teacherSubject:"all", courseQuery:"", courseLimit:12,
+  teacherGrade:3, courseTab:"lessons", pendingCourse:null, lastRouteKey:""
+};
+var currentQuiz = null;
+
+/* ================= Helpers ================= */
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+/* ================= Supabase (real database) ================= */
+function normalizeDigits(str){
+  return String(str == null ? "" : str)
+    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+}
+function normalizePhone(str){
+  var v = normalizeDigits(str).replace(/[\s\-()]/g, "");
+  if(v.indexOf("+20") === 0) v = "0" + v.slice(3);
+  else if(v.indexOf("0020") === 0) v = "0" + v.slice(4);
+  return v;
+}
+function isPhoneLike(str){ return /^01[0-9]{9}$/.test(normalizePhone(str)); }
+function usernameEmail(username){ return username + "@beckham-online.app"; }
+function saveSession(){
+  try{
+    if(session && currentUser){
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
+        expires_at: session.expires_at,
+        user: currentUser
+      }));
+    }
+  }catch(e){}
+}
+function clearSession(){
+  session = null;
+  currentUser = null;
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+function loadStoredSession(){
+  try{
+    var raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return;
+    var data = JSON.parse(raw);
+    if(data && data.access_token && data.refresh_token && data.user && data.user.id){
+      session = {access_token:data.access_token, refresh_token:data.refresh_token, expires_at:data.expires_at || 0};
+      currentUser = data.user;
+      if(!currentUser.courses) currentUser.courses = [];
+      if(!currentUser.completed) currentUser.completed = {};
+      if(!currentUser.first) currentUser.first = currentUser.username || "طالب";
+      if(currentUser.last == null) currentUser.last = "";
+    }
+  }catch(e){}
+}
+function parseBody(text){
+  if(!text) return null;
+  try{ return JSON.parse(text); }catch(e){ return text; }
+}
+var refreshPromise = null;
+function refreshSession(){
+  if(refreshPromise) return refreshPromise;
+  if(!session || !session.refresh_token) return Promise.resolve(false);
+  refreshPromise = fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+    method:"POST",
+    headers:{"apikey":SUPABASE_KEY, "Content-Type":"application/json"},
+    body: JSON.stringify({refresh_token: session.refresh_token})
+  }).then(function(res){
+    return res.text().then(function(text){
+      var data = parseBody(text);
+      if(res.ok && data && data.access_token){
+        session.access_token = data.access_token;
+        if(data.refresh_token) session.refresh_token = data.refresh_token;
+        session.expires_at = Date.now() + ((data.expires_in || 3600) * 1000);
+        saveSession();
+        return true;
+      }
+      return false;
+    });
+  }).catch(function(){ return false; })
+  .then(function(ok){ refreshPromise = null; return ok; });
+  return refreshPromise;
+}
+/* One fetch wrapper for REST/Auth: adds apikey + bearer token, refreshes once on 401. */
+function sbRequest(path, opts, retried){
+  opts = opts || {};
+  var token = opts.token || (session && session.access_token) || SUPABASE_KEY;
+  var headers = {"apikey":SUPABASE_KEY, "Authorization":"Bearer " + token};
+  if(opts.body != null) headers["Content-Type"] = "application/json";
+  if(opts.prefer) headers["Prefer"] = opts.prefer;
+  return fetch(SUPABASE_URL + path, {
+    method: opts.method || "GET",
+    headers: headers,
+    body: opts.body != null ? JSON.stringify(opts.body) : undefined
+  }).then(function(res){
+    return res.text().then(function(text){
+      var data = parseBody(text);
+      if(res.status === 401 && !retried && !opts.token && session && session.refresh_token){
+        return refreshSession().then(function(ok){
+          if(ok) return sbRequest(path, opts, true);
+          return {ok:false, status:401, data:data};
+        });
+      }
+      return {ok:res.ok, status:res.status, data:data};
+    });
+  });
+}
+function rpcString(data){
+  if(data == null) return null;
+  if(typeof data === "string") return data;
+  if(Array.isArray(data)){
+    if(!data.length) return null;
+    return rpcString(data[0]);
+  }
+  if(typeof data === "object"){
+    var keys = Object.keys(data);
+    for(var i=0;i<keys.length;i++){
+      if(typeof data[keys[i]] === "string") return data[keys[i]];
+    }
+  }
+  return null;
+}
+function apiErrorText(data){
+  if(!data) return "";
+  if(typeof data === "string") return data;
+  return data.msg || data.message || data.error_description || data.error || data.hint || "";
+}
+function profileToUser(p, fallback){
+  fallback = fallback || {};
+  return {
+    id: p.id || fallback.id,
+    username: p.username || fallback.username || "",
+    first: p.first_name || fallback.first || p.username || "طالب",
+    last: p.last_name || fallback.last || "",
+    phone: p.phone || fallback.phone || "",
+    parentPhone: p.parent_phone || fallback.parentPhone || "",
+    grade: p.grade || fallback.grade || 3,
+    courses: fallback.courses || [],
+    completed: fallback.completed || {}
+  };
+}
+function fetchProfile(){
+  if(!currentUser || !currentUser.id) return Promise.resolve(false);
+  return sbRequest("/rest/v1/profiles?id=eq." + encodeURIComponent(currentUser.id) + "&select=*")
+    .then(function(r){
+      if(r.ok && Array.isArray(r.data) && r.data.length){
+        currentUser = profileToUser(r.data[0], currentUser);
+        saveSession();
+        return true;
+      }
+      return false;
+    }).catch(function(){ return false; });
+}
+function fetchEnrollments(){
+  if(!currentUser) return Promise.resolve(false);
+  return sbRequest("/rest/v1/enrollments?select=course_id")
+    .then(function(r){
+      if(r.ok && Array.isArray(r.data)){
+        currentUser.courses = r.data.map(function(row){ return row.course_id; }).filter(Boolean);
+        saveSession();
+        return true;
+      }
+      return false;
+    }).catch(function(){ return false; });
+}
+function setSessionFromAuth(data, userObj){
+  session = {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Date.now() + ((data.expires_in || 3600) * 1000)
+  };
+  currentUser = userObj;
+  saveSession();
+}
+function setBtnLoading(form, loading, label){
+  var btn = form ? form.querySelector('button[type="submit"]') : null;
+  if(!btn) return;
+  if(loading){
+    if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.innerHTML);
+    btn.disabled = true;
+    btn.textContent = label || "جاري التنفيذ...";
+  } else {
+    btn.disabled = false;
+    if(btn.getAttribute("data-label")) btn.innerHTML = btn.getAttribute("data-label");
+  }
+}
+
+function stars(rating){
+  var full = Math.round(rating), out = "";
+  for(var i=1;i<=5;i++) out += '<span class="'+(i<=full?"":"off")+'">★</span>';
+  return '<span class="stars" aria-label="التقييم '+rating+' من 5">'+out+'</span> <span class="rating-num">'+rating.toFixed(1)+'</span>';
+}
+function avatarSVG(t){
+  var face = '<circle cx="44" cy="41" r="1.7" fill="#33241a"/><circle cx="56" cy="41" r="1.7" fill="#33241a"/>'
+    + '<path d="M45.5 49.5c1.6 1.8 7.4 1.8 9 0" fill="none" stroke="#b06a4a" stroke-width="1.8" stroke-linecap="round"/>';
+  var shoulders = '<path d="M14 100c2-18 16-27 36-27s34 9 36 27z" fill="'+t.suit+'"/>';
+  var body = "";
+  if(t.style === "m"){
+    body = shoulders
+      + '<polygon points="41,72 59,72 50,94" fill="#ffffff"/>'
+      + '<polygon points="47.4,75 52.6,75 51.2,92 48.8,92" fill="#ff8a00"/>'
+      + '<rect x="44" y="56" width="12" height="15" rx="4" fill="'+t.skin+'"/>'
+      + '<circle cx="34" cy="41" r="4" fill="'+t.skin+'"/><circle cx="66" cy="41" r="4" fill="'+t.skin+'"/>'
+      + '<ellipse cx="50" cy="40" rx="16" ry="19" fill="'+t.skin+'"/>'
+      + '<path d="M34 39c0-13 7-19 16-19s16 6 16 19c-1.5-8-7-12-16-12s-14.5 4-16 12z" fill="'+t.hair+'"/>'
+      + face;
+  } else if(t.style === "h"){
+    body = shoulders
+      + '<path d="M50 12c-15 0-22 13-22 30 0 20 8 36 22 36s22-16 22-36c0-17-7-30-22-30z" fill="'+t.hair+'"/>'
+      + '<ellipse cx="50" cy="42" rx="14" ry="17" fill="'+t.skin+'"/>'
+      + face;
+  } else {
+    body = '<rect x="28" y="18" width="44" height="60" rx="21" fill="'+t.hair+'"/>'
+      + shoulders
+      + '<polygon points="42,72 58,72 50,90" fill="#ffffff" opacity=".92"/>'
+      + '<rect x="44" y="56" width="12" height="15" rx="4" fill="'+t.skin+'"/>'
+      + '<ellipse cx="50" cy="40" rx="15" ry="18" fill="'+t.skin+'"/>'
+      + '<path d="M35 41c0-14 6.5-21 15-21s15 7 15 21c-2-9-7.5-13-15-13s-13 4-15 13z" fill="'+t.hair+'"/>'
+      + face;
+  }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+body+'</svg>';
+}
+function miniAva(name){
+  var clean = name.replace(/^أستاذة?\s+/,"");
+  return '<span class="mini-ava" aria-hidden="true">'+esc(clean.charAt(0))+'</span>';
+}
+function isEnrolled(courseId){
+  return !!(currentUser && currentUser.courses.indexOf(courseId) >= 0);
+}
+function completedList(courseId){
+  if(!currentUser || !currentUser.completed[courseId]) return [];
+  return currentUser.completed[courseId];
+}
+function progressPct(course){
+  if(!course.lessons.length) return 0;
+  return Math.round(completedList(course.id).length / course.lessons.length * 100);
+}
+var toastTimer = null;
+function toast(msg, kind){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (kind ? " " + kind : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.className = "toast"; }, 3400);
+}
+
+/* ================= Cards ================= */
+function teacherCard(t){
+  var s = subjectById(t.subject);
+  return '<article class="card">'
+    + '<div class="teacher-ava">'+avatarSVG(t)+'</div>'
+    + '<div class="card-body">'
+    +   '<h3>'+esc(t.name)+'</h3>'
+    +   '<span class="pill">'+icon(s.icon,15)+' '+esc(s.name)+'</span>'
+    +   '<div>'+stars(t.rating)+'</div>'
+    +   '<div class="meta-line">'+icon("video",17)+' '+teacherLessonCount(t.id)+' درس</div>'
+    +   '<a class="btn btn-navy btn-block" href="#/teacher/'+t.id+'">الدخول</a>'
+    + '</div></article>';
+}
+function courseCard(c, btnLabel, showProgress){
+  var t = teacherById(c.teacherId), s = subjectById(c.subject);
+  var pct = progressPct(c);
+  return '<article class="card">'
+    + '<div class="course-cover" style="--c1:'+s.c1+';--c2:'+s.c2+'">'
+    +   '<span class="cover-badge">'+esc(s.name)+'</span>'
+    +   '<span class="big-ic">'+icon(s.icon,74)+'</span>'
+    +   '<span class="cover-grade">'+GRADES[c.grade]+'</span>'
+    + '</div>'
+    + '<div class="course-body">'
+    +   '<div class="teacher-mini">'+miniAva(t.name)+'<span>'+esc(t.name)+'</span></div>'
+    +   '<h3>'+esc(c.title)+'</h3>'
+    +   '<div>'+stars(c.rating)+'</div>'
+    +   '<div class="course-meta">'
+    +     '<span>'+icon("video",17)+' '+c.lessons.length+' فيديو</span>'
+    +     '<span>'+icon("file",17)+' '+c.exams.length+' امتحانات وواجبات</span>'
+    +     (isEnrolled(c.id) ? '<span style="color:var(--green)">'+icon("check",17)+' مفعّل عندك</span>' : '')
+    +   '</div>'
+    +   (showProgress ? '<div><div class="progress" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'
+    +     '<div class="meta-line" style="justify-content:flex-start;margin-top:6px">نسبة إنجازك: '+pct+'٪</div></div>' : '')
+    +   '<a class="btn btn-orange btn-block" href="#/course/'+c.id+'">'+(btnLabel || "مشاهدة الكورس")+'</a>'
+    + '</div></article>';
+}
+function filterChips(active, action){
+  var html = '<button type="button" class="chip'+(active==="all"?" active":"")+'" data-action="'+action+'" data-id="all">كل المواد</button>';
+  SUBJECTS.forEach(function(s){
+    html += '<button type="button" class="chip'+(active===s.id?" active":"")+'" data-action="'+action+'" data-id="'+s.id+'">'+esc(s.name)+'</button>';
+  });
+  return '<div class="filter-bar" role="group" aria-label="فلترة بالمواد">'+html+'</div>';
+}
+function emptyBox(title, text, btnHtml){
+  return '<div class="empty">'+icon("search",44)+'<h3>'+title+'</h3><p>'+text+'</p>'+(btnHtml||"")+'</div>';
+}
+
+/* ================= Pages: Home ================= */
+function homeHTML(){
+  var totalLessons = COURSES.reduce(function(s,c){ return s + c.lessons.length; }, 0);
+  var subjects = SUBJECTS.map(function(s){
+    return '<button type="button" class="subject-card" style="--c1:'+s.c1+';--c2:'+s.c2+'" data-action="subject-teachers" data-id="'+s.id+'">'
+      + '<span class="subject-ic">'+icon(s.icon,29)+'</span><b>'+esc(s.name)+'</b></button>';
+  }).join("");
+  var featured = TEACHERS.slice(0,8).map(teacherCard).join("");
+  var faq = FAQ.map(function(f,i){
+    return '<div class="faq-item'+(i===0?" open":"")+'">'
+      + '<button type="button" class="faq-q" data-action="faq" aria-expanded="'+(i===0)+'"><span>'+esc(f.q)+'</span><span class="chev">'+icon("chev",19)+'</span></button>'
+      + '<div class="faq-a">'+esc(f.a)+'</div></div>';
+  }).join("");
+  var heroBtns = '<a class="btn btn-orange" href="#/courses">'+icon("spark",20)+' ابدأ التعلم</a>';
+  if(currentUser){
+    heroBtns += '<a class="btn btn-white" href="#/my-courses">مساراتي</a>'
+      + '<a class="btn btn-outline-w" href="#/teachers">تصفح المدرسين</a>';
+  } else {
+    heroBtns += '<a class="btn btn-white" href="#/login">تسجيل دخول</a>'
+      + '<a class="btn btn-outline-w" href="#/register">إنشاء حساب</a>';
+  }
+  return '<div class="container">'
+    + '<section class="hero">'
+    +   '<span class="hero-badge">'+icon("grad",18)+' منصة الثانوية العامة أونلاين</span>'
+    +   '<h1>BECKHAM <span class="hl">ONLINE</span></h1>'
+    +   '<p class="lead">كل مواد الثانوية العامة في مكان واحد: حصص مسجلة بجودة عالية، امتحانات وواجبات إلكترونية، ومتابعة مستمرة مع نخبة من المدرسين لحد ليلة الامتحان.</p>'
+    +   '<div class="hero-btns">'+heroBtns+'</div>'
+    +   '<div class="hero-feats">'
+    +     '<span>'+icon("check",18)+' حصص مسجلة</span>'
+    +     '<span>'+icon("check",18)+' امتحانات إلكترونية</span>'
+    +     '<span>'+icon("check",18)+' اسأل المستر في أي وقت</span>'
+    +     '<span>'+icon("check",18)+' تفعيل فوري بالكود</span>'
+    +   '</div>'
+    + '</section>'
+
+    + '<section class="block" id="subjects">'
+    +   '<div class="sec-head"><span class="tag">المواد الدراسية</span>'
+    +   '<h2>اختار مادتك وابدأ <span class="hl">على طول</span></h2>'
+    +   '<p>'+TEACHERS.length+' مدرس في جميع المواد — اضغط على أي مادة عشان تشوف مدرسينها ومساراتها.</p></div>'
+    +   '<div class="subjects-grid">'+subjects+'</div>'
+    +   '<div class="stats">'
+    +     '<div class="stat"><span class="ic">'+icon("eye",27)+'</span><b>25K+</b><span>زيارات يومية</span></div>'
+    +     '<div class="stat"><span class="ic">'+icon("book",27)+'</span><b>'+totalLessons+'+</b><span>حصص تعليمية</span></div>'
+    +     '<div class="stat"><span class="ic">'+icon("users",27)+'</span><b>12K+</b><span>طالب</span></div>'
+    +     '<div class="stat"><span class="ic">'+icon("award",27)+'</span><b>8K+</b><span>خريجين</span></div>'
+    +   '</div>'
+    + '</section>'
+
+    + '<section class="block" id="teachers">'
+    +   '<div class="sec-head"><span class="tag">المدرسين</span>'
+    +   '<h2>نخبة من <span class="hl">أفضل المدرسين</span></h2>'
+    +   '<p>اختر مدرسك المفضل وتابع مساراته للصفوف الثلاثة، من أول محاضرة لحد مراجعة ليلة الامتحان.</p></div>'
+    +   '<div class="grid-teachers">'+featured+'</div>'
+    +   '<div class="center-btn"><a class="btn btn-navy" href="#/teachers">عرض كل المدرسين</a></div>'
+    + '</section>'
+
+    + '<section class="block" id="faq">'
+    +   '<div class="faq-wrap">'
+    +     '<div class="faq-side"><span class="tag" style="display:inline-block;background:#fff3e0;color:var(--orange2);font-weight:800;font-size:14px;padding:5px 16px;border-radius:999px;margin-bottom:14px">الأسئلة الشائعة</span>'
+    +       '<h2>كل اللي محتاج تعرفه عن <span class="hl">المنصة</span></h2>'
+    +       '<p>جمعنا لك أهم الأسئلة عن شراء المسارات وشحن الأكواد ومتابعة مساراتك. ولو لسه عندك سؤال، فريق الدعم جاهز يرد عليك على واتساب.</p>'
+    +       '<div class="support-card"><h3>محتاج مساعدة؟</h3><p>كلمنا واتساب على <span class="ltr">'+WA_DISPLAY+'</span> وهنرد عليك في أسرع وقت.</p>'
+    +       '<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink("أهلاً، عندي استفسار عن منصة BECKHAM ONLINE")+'">'+icon("message",20)+' تواصل مع الدعم الفني</a></div>'
+    +     '</div>'
+    +     '<div>'+faq+'</div>'
+    +   '</div>'
+    + '</section>'
+    + '</div>';
+}
+
+/* ================= Pages: Courses & Teachers ================= */
+function filteredCourses(){
+  var q = state.courseQuery.trim().toLowerCase();
+  return COURSES.filter(function(c){
+    if(state.courseSubject !== "all" && c.subject !== state.courseSubject) return false;
+    if(!q) return true;
+    var hay = (c.title + " " + teacherById(c.teacherId).name + " " + subjectById(c.subject).name).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+function coursesGridHTML(){
+  var list = filteredCourses();
+  if(!list.length){
+    return emptyBox("مفيش كورسات مطابقة", "جرّب مادة تانية أو امسح كلمة البحث عشان تشوف كل الكورسات المتاحة.");
+  }
+  var shown = list.slice(0, state.courseLimit);
+  var html = '<div class="grid-courses">' + shown.map(function(c){ return courseCard(c); }).join("") + '</div>';
+  if(list.length > shown.length){
+    html += '<div class="center-btn"><button type="button" class="btn btn-navy" data-action="load-more">عرض المزيد ('+(list.length - shown.length)+' كورس كمان)</button></div>';
+  }
+  return html;
+}
+function coursesHTML(){
+  return '<div class="container">'
+    + '<div class="page-head"><h1>جميع الكورسات المتاحة</h1>'
+    + '<p>مسارات شرح كاملة لكل مواد الثانوية العامة والصفوف الثلاثة. اختار الكورس وفعّله بكود الشحن.</p></div>'
+    + '<div class="search-box">'+icon("search",21)
+    +   '<input type="search" id="courseSearch" placeholder="دوّر باسم الكورس أو المدرس أو المادة..." value="'+esc(state.courseQuery)+'" aria-label="البحث في الكورسات"></div>'
+    + filterChips(state.courseSubject, "chip-course-subject")
+    + '<div id="coursesGridWrap">'+coursesGridHTML()+'</div>'
+    + '</div>';
+}
+function teachersHTML(){
+  var list = TEACHERS.filter(function(t){
+    return state.teacherSubject === "all" || t.subject === state.teacherSubject;
+  });
+  var body = list.length
+    ? '<div class="grid-teachers">' + list.map(teacherCard).join("") + '</div>'
+    : emptyBox("مفيش مدرسين في المادة دي لسه", "جرّب مادة تانية أو ارجع لكل المواد.");
+  return '<div class="container">'
+    + '<div class="page-head"><h1>المدرسين</h1>'
+    + '<p>نخبة من مدرسي الثانوية العامة في كل المواد — اختار مدرسك وادخل على مساراته.</p></div>'
+    + filterChips(state.teacherSubject, "chip-teacher-subject")
+    + body
+    + '</div>';
+}
+/* ================= Pages: Teacher ================= */
+function teacherHTML(t){
+  var s = subjectById(t.subject);
+  var tabs = [1,2,3].map(function(g){
+    var n = teacherCourses(t.id).filter(function(c){ return c.grade===g; }).length;
+    return '<button type="button" class="tab'+(state.teacherGrade===g?" active":"")+'" data-action="grade-tab" data-id="'+g+'">'
+      + GRADES[g]+' <span class="cnt">('+n+')</span></button>';
+  }).join("");
+  var list = teacherCourses(t.id).filter(function(c){ return c.grade===state.teacherGrade; });
+  var body = list.length
+    ? '<div class="grid-courses">' + list.map(function(c){ return courseCard(c, "فتح الكورس"); }).join("") + '</div>'
+    : emptyBox("لسه مفيش مسارات للصف ده", "مسارات "+GRADES[state.teacherGrade]+" مع "+esc(t.name)+" هتتضاف قريباً. جرّب صف تاني من التبويبات اللي فوق.");
+  return '<div class="container">'
+    + '<a class="back-link" href="#/teachers">'+icon("arrow",19)+' كل المدرسين</a>'
+    + '<section class="teacher-hero">'
+    +   '<div class="ava-ring">'+avatarSVG(t)+'</div>'
+    +   '<div><span class="pill orange">'+icon(s.icon,15)+' '+esc(s.name)+'</span>'
+    +   '<h1>'+esc(t.name)+'</h1>'
+    +   '<div>'+stars(t.rating)+'</div>'
+    +   '<p class="bio">'+esc(teacherBio(t))+'</p>'
+    +   '<div class="hero-chips">'
+    +     '<span>'+icon("video",17)+' '+teacherLessonCount(t.id)+' حصة</span>'
+    +     '<span>'+icon("book",17)+' '+teacherCourses(t.id).length+' مسارات</span>'
+    +     '<span>'+icon("grad",17)+' الصفوف الثلاثة</span>'
+    +   '</div></div>'
+    + '</section>'
+    + '<div class="tabs" role="tablist" aria-label="الصفوف الدراسية">'+tabs+'</div>'
+    + body
+    + '</div>';
+}
+
+/* ================= Pages: Course ================= */
+function lessonsHTML(c){
+  var enrolled = isEnrolled(c.id), done = completedList(c.id);
+  return c.lessons.map(function(l, i){
+    var isDone = done.indexOf(i) >= 0;
+    var stateIcon = !enrolled ? icon("lock",19) : (isDone ? icon("check",20) : icon("play",18));
+    return '<button type="button" class="lesson-row'+(!enrolled?" locked":"")+(isDone?" done":"")+'" data-action="lesson" data-course="'+c.id+'" data-index="'+i+'">'
+      + '<span class="lesson-num">'+(i+1)+'</span>'
+      + '<span class="lesson-info"><b>'+esc(l.title)+'</b>'
+      + '<span>'+icon("clock",15)+' '+l.minutes+' دقيقة'+(isDone ? ' — تمت مشاهدتها' : (!enrolled ? ' — مقفولة حتى تفعيل المسار' : ''))+'</span></span>'
+      + '<span class="lesson-state">'+stateIcon+'</span>'
+      + '</button>';
+  }).join("");
+}
+function examsHTML(c){
+  var enrolled = isEnrolled(c.id);
+  return c.exams.map(function(e, i){
+    return '<button type="button" class="lesson-row'+(!enrolled?" locked":"")+'" data-action="exam" data-course="'+c.id+'" data-index="'+i+'">'
+      + '<span class="lesson-num">'+icon("file",20)+'</span>'
+      + '<span class="lesson-info"><b>'+esc(e.title)+'</b>'
+      + '<span>'+e.kind+' — '+e.questions+' سؤال — '+e.minutes+' دقيقة'+(!enrolled ? ' — مقفول حتى تفعيل المسار' : '')+'</span></span>'
+      + '<span class="lesson-state">'+(!enrolled ? icon("lock",19) : icon("play",18))+'</span>'
+      + '</button>';
+  }).join("");
+}
+function askHTML(c){
+  var t = teacherById(c.teacherId);
+  var mine = userQuestions.filter(function(q){ return q.courseId===c.id; }).map(function(q){
+    return '<div class="qa-item"><div class="q">'+icon("message",19)+'<span>'+esc(q.text)+'</span></div>'
+      + '<p class="a">سؤالك وصل، و'+esc(t.name)+' هيرد عليك هنا قريباً.</p>'
+      + '<div class="who">سؤالك — '+esc(q.userName)+'</div></div>';
+  }).join("");
+  var sample = SAMPLE_QA.map(function(q){
+    return '<div class="qa-item"><div class="q">'+icon("message",19)+'<span>'+esc(q.q)+'</span></div>'
+      + '<p class="a">'+esc(q.a)+'</p><div class="who">الرد من: '+esc(q.who)+'</div></div>';
+  }).join("");
+  var form;
+  if(currentUser){
+    form = '<form id="askForm" data-course="'+c.id+'">'
+      + '<div class="field"><label for="askText">اسأل '+esc(t.name)+'</label>'
+      + '<textarea id="askText" placeholder="اكتب سؤالك هنا... مثال: ممكن إعادة شرح الجزئية دي؟" required></textarea></div>'
+      + '<button type="submit" class="btn btn-orange" style="margin-top:14px">'+icon("send",19)+' إرسال السؤال</button></form>';
+  } else {
+    form = '<div class="empty" style="padding:34px 20px"><h3>سجّل دخولك عشان تسأل المستر</h3>'
+      + '<p>الأسئلة متاحة للطلاب المسجلين على المنصة.</p>'
+      + '<a class="btn btn-orange" href="#/login">تسجيل دخول</a> '
+      + '<a class="btn btn-ghost" href="#/register">إنشاء حساب</a></div>';
+  }
+  return form + '<h3 style="color:var(--navy);margin:28px 0 14px">أسئلة سابقة</h3>' + mine + sample;
+}
+function chargeCardHTML(c){
+  if(isEnrolled(c.id)){
+    var pct = progressPct(c);
+    return '<aside class="charge-card"><div class="charge-head"><h3>'+icon("check",23)+' المسار مفعّل</h3>'
+      + '<p>الحصص والامتحانات مفتوحة على حسابك.</p></div>'
+      + '<div class="charge-body"><div class="activated-box">'
+      + '<span class="big-check">'+icon("check",36)+'</span>'
+      + '<h4>أهلاً بيك في المسار</h4>'
+      + '<p>أنجزت '+pct+'٪ من حصص المسار. كمّل من حيث وقفت.</p>'
+      + '<div class="progress" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'
+      + '</div><a class="btn btn-navy btn-block" href="#/my-courses">الذهاب إلى مساراتي</a></div></aside>';
+  }
+  var buyText = "أهلاً، عايز أشتري كود مسار «" + c.title + "» مع " + teacherById(c.teacherId).name + " على منصة BECKHAM ONLINE.";
+  return '<aside class="charge-card" id="chargeCard"><div class="charge-head"><h3>'+icon("key",23)+' شحن المسار</h3>'
+    + '<p>اكتب كود التفعيل عشان تفتح الحصص والامتحانات.</p></div>'
+    + '<div class="charge-body">'
+    + '<form id="chargeForm" data-course="'+c.id+'" style="display:grid;gap:14px">'
+    +   '<div class="field"><label for="chargeCode">كود الشحن</label>'
+    +   '<input id="chargeCode" type="text" placeholder="اكتب كود التفعيل" autocomplete="off" dir="ltr" style="text-align:left"></div>'
+    +   '<div class="form-error" id="chargeError"></div>'
+    +   '<button type="submit" class="btn btn-orange btn-block">'+icon("key",20)+' شحن</button>'
+    + '</form>'
+    + '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="'+waLink(buyText)+'">'+icon("message",20)+' شراء كود عبر واتساب</a>'
+    + '</div></aside>';
+}
+function courseHTML(c){
+  var t = teacherById(c.teacherId), s = subjectById(c.subject);
+  var tabs = [
+    {id:"lessons", label:"الحصص", count:c.lessons.length},
+    {id:"exams", label:"امتحانات وواجبات", count:c.exams.length},
+    {id:"ask", label:"اسأل المستر", count:null}
+  ].map(function(tb){
+    return '<button type="button" class="tab'+(state.courseTab===tb.id?" active":"")+'" data-action="course-tab" data-id="'+tb.id+'">'
+      + tb.label + (tb.count!=null ? ' <span class="cnt">('+tb.count+')</span>' : '') + '</button>';
+  }).join("");
+  var tabBody = state.courseTab==="exams" ? examsHTML(c)
+    : state.courseTab==="ask" ? askHTML(c) : lessonsHTML(c);
+  var related = COURSES.filter(function(x){ return x.id!==c.id && x.subject===c.subject; })
+    .concat(COURSES.filter(function(x){ return x.id!==c.id && x.subject!==c.subject && x.grade===c.grade; }))
+    .slice(0,3);
+  return '<div class="container">'
+    + '<a class="back-link" href="#/teacher/'+t.id+'">'+icon("arrow",19)+' مسارات '+esc(t.name)+'</a>'
+    + '<section class="course-banner" style="--c1:'+s.c1+';--c2:'+s.c2+'">'
+    +   '<span class="wm">'+icon(s.icon,190)+'</span>'
+    +   '<span class="pill orange">'+icon(s.icon,15)+' '+esc(s.name)+'</span>'
+    +   '<h1>'+esc(c.title)+'</h1>'
+    +   '<p class="desc">'+esc(c.desc)+'</p>'
+    +   '<div class="banner-meta">'
+    +     '<span>'+icon("users",17)+' '+esc(t.name)+'</span>'
+    +     '<span>'+icon("grad",17)+' '+GRADES[c.grade]+'</span>'
+    +     '<span>'+icon("video",17)+' '+c.lessons.length+' حصة</span>'
+    +     '<span>'+icon("file",17)+' '+c.exams.length+' امتحانات وواجبات</span>'
+    +     '<span>★ '+c.rating.toFixed(1)+'</span>'
+    +   '</div>'
+    + '</section>'
+    + '<div class="course-layout">'
+    +   '<div class="panel"><div class="tabs" style="margin:0 0 22px" role="tablist" aria-label="محتوى الكورس">'+tabs+'</div>'
+    +   tabBody + '</div>'
+    +   chargeCardHTML(c)
+    + '</div>'
+    + '<section class="block"><div class="sec-head"><h2>مسارات <span class="hl">أخرى</span></h2>'
+    + '<p>مسارات مقترحة ممكن تعجبك كمان.</p></div>'
+    + '<div class="grid-courses">' + related.map(function(x){ return courseCard(x); }).join("") + '</div></section>'
+    + '</div>';
+}
+
+/* ================= Pages: Auth / My courses / Contact ================= */
+function loginHTML(){
+  return '<div class="container"><div class="auth-wrap"><div class="auth-card">'
+    + '<span class="logo-mark">B</span><h1>تسجيل الدخول</h1>'
+    + '<p class="sub">أهلاً بيك من جديد في BECKHAM ONLINE</p>'
+    + '<form id="loginForm"><div class="form-grid">'
+    +   '<div class="field full"><label for="loginId">اسم المستخدم أو رقم الهاتف</label>'
+    +   '<input id="loginId" type="text" required autocomplete="username" placeholder="اسم المستخدم أو 01xxxxxxxxx"></div>'
+    +   '<div class="field full"><label for="loginPass">كلمة المرور</label>'
+    +   '<input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••"></div>'
+    + '</div>'
+    + '<div class="form-error" id="authError" style="margin-top:16px"></div>'
+    + '<button type="submit" class="btn btn-orange btn-block" style="margin-top:20px">تسجيل الدخول</button></form>'
+    + '<p class="auth-switch">لسه معندكش حساب؟ <a href="#/register">إنشاء حساب جديد</a></p>'
+    + '<p class="session-note">هتفضل مسجل دخول على الجهاز ده لحد ما تسجل خروج بنفسك.</p>'
+    + '</div></div></div>';
+}
+function registerHTML(){
+  return '<div class="container"><div class="auth-wrap"><div class="auth-card">'
+    + '<span class="logo-mark">B</span><h1>إنشاء حساب</h1>'
+    + '<p class="sub">سجّل بياناتك وابدأ التعلم على BECKHAM ONLINE</p>'
+    + '<form id="registerForm"><div class="form-grid">'
+    +   '<div class="field"><label for="regFirst">الاسم الأول</label><input id="regFirst" type="text" required autocomplete="given-name" placeholder="مثال: أحمد"></div>'
+    +   '<div class="field"><label for="regLast">الاسم الأخير</label><input id="regLast" type="text" required autocomplete="family-name" placeholder="مثال: محمد"></div>'
+    +   '<div class="field"><label for="regPhone">رقم الهاتف</label><input id="regPhone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:left"></div>'
+    +   '<div class="field"><label for="regParent">رقم هاتف ولي الأمر</label><input id="regParent" type="tel" required inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:left"></div>'
+    +   '<div class="field"><label for="regUser">اسم المستخدم</label><input id="regUser" type="text" required autocomplete="username" placeholder="حروف إنجليزية وأرقام، بدون مسافات"></div>'
+    +   '<div class="field"><label for="regPass">كلمة المرور</label><input id="regPass" type="password" required autocomplete="new-password" placeholder="6 حروف على الأقل"></div>'
+    +   '<div class="field full"><label for="regGrade">الصف الدراسي</label><select id="regGrade" required>'
+    +     '<option value="">اختار الصف الدراسي</option>'
+    +     '<option value="1">'+GRADES[1]+'</option><option value="2">'+GRADES[2]+'</option><option value="3">'+GRADES[3]+'</option>'
+    +   '</select></div>'
+    + '</div>'
+    + '<div class="form-error" id="authError" style="margin-top:16px"></div>'
+    + '<button type="submit" class="btn btn-orange btn-block" style="margin-top:20px">إنشاء الحساب</button></form>'
+    + '<p class="auth-switch">عندك حساب بالفعل؟ <a href="#/login">تسجيل الدخول</a></p>'
+    + '<p class="session-note">حسابك بيتحفظ على المنصة، وتقدر تسجل دخولك من أي جهاز باسم المستخدم أو رقم الهاتف.</p>'
+    + '</div></div></div>';
+}
+function myCoursesHTML(){
+  if(!currentUser){
+    return '<div class="container"><div class="page-head"><h1>مساراتي</h1></div>'
+      + emptyBox("سجّل دخولك الأول", "عشان تشوف المسارات اللي فعّلتها وتكمل مذاكرتك، سجّل دخولك أو اعمل حساب جديد.",
+        '<a class="btn btn-orange" href="#/login">تسجيل دخول</a> <a class="btn btn-ghost" href="#/register">إنشاء حساب</a>')
+      + '</div>';
+  }
+  var mine = currentUser.courses.filter(function(id){
+    return COURSES.some(function(c){ return c.id === id; });
+  }).map(courseById);
+  var body = mine.length
+    ? '<div class="grid-courses">' + mine.map(function(c){ return courseCard(c, "أكمل التعلم", true); }).join("") + '</div>'
+    : emptyBox("لسه مفيش مسارات مفعّلة", "تصفح المواد واختار مسارك، وفعّله بكود الشحن اللي اشتريته من واتساب.",
+        '<a class="btn btn-orange" href="#/courses">تصفح المواد والمسارات</a>');
+  return '<div class="container">'
+    + '<div class="page-head"><h1>مساراتي</h1>'
+    + '<p>أهلاً '+esc(currentUser.first)+' — دي المسارات المفعّلة على حسابك ('+(GRADES[currentUser.grade] || '')+').</p></div>'
+    + '<div style="margin-top:30px">'+body+'</div>'
+    + '</div>';
+}
+function contactHTML(){
+  return '<div class="container">'
+    + '<div class="page-head"><h1>تواصل معنا</h1>'
+    + '<p>فريق دعم BECKHAM ONLINE جاهز يساعدك في شراء الأكواد، شحن المسارات، وأي استفسار عن المنصة.</p></div>'
+    + '<div class="contact-grid">'
+    +   '<div class="contact-card"><span class="ic">'+icon("message",30)+'</span><h3>واتساب الدعم الفني</h3>'
+    +   '<p>أسرع طريقة للتواصل وشراء أكواد المسارات.</p>'
+    +   '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="'+waLink("أهلاً، عندي استفسار عن منصة BECKHAM ONLINE")+'">'+icon("message",20)+' <span class="ltr">'+WA_DISPLAY+'</span></a></div>'
+    +   '<div class="contact-card"><span class="ic">'+icon("phone",30)+'</span><h3>اتصل بينا</h3>'
+    +   '<p>متاحين يومياً للرد على مكالماتك واستفساراتك.</p>'
+    +   '<a class="btn btn-navy btn-block" href="tel:+'+WA_NUMBER+'">'+icon("phone",20)+' <span class="ltr">'+WA_DISPLAY+'</span></a></div>'
+    +   '<div class="contact-card"><span class="ic">'+icon("key",30)+'</span><h3>شراء كود مسار</h3>'
+    +   '<p>اختار المسار من صفحة المواد واضغط «شراء كود» وهيوصلك الكود على واتساب.</p>'
+    +   '<a class="btn btn-orange btn-block" href="#/courses">تصفح المسارات</a></div>'
+    + '</div>'
+    + '<div class="panel" style="max-width:720px;margin:34px auto 0">'
+    +   '<h3 style="color:var(--navy);margin:0 0 6px;font-size:21px">ابعت لنا رسالة</h3>'
+    +   '<p style="color:var(--muted);font-weight:600;margin:0 0 18px">اكتب رسالتك وهنفتح لك واتساب بيها جاهزة للإرسال.</p>'
+    +   '<form id="contactForm"><div class="field"><label for="contactText">رسالتك</label>'
+    +   '<textarea id="contactText" required placeholder="مثال: عايز أشتري كود مسار الأحياء للصف الثالث الثانوي"></textarea></div>'
+    +   '<button type="submit" class="btn btn-wa" style="margin-top:16px">'+icon("send",19)+' إرسال عبر واتساب</button></form>'
+    + '</div></div>';
+}
+/* ================= Header & Router ================= */
+function renderHeader(page){
+  var actions = document.getElementById("headerActions");
+  var mobile = document.getElementById("mobileAuth");
+  if(currentUser){
+    actions.innerHTML = '<div class="user-chip"><span class="user-ava" aria-hidden="true">'+esc(currentUser.first.charAt(0))+'</span>'
+      + '<span class="user-name">'+esc(currentUser.first+" "+currentUser.last)+'</span></div>'
+      + '<a class="btn btn-navy btn-sm" href="#/my-courses">مساراتي</a>'
+      + '<button type="button" class="icon-btn" data-action="logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">'+icon("logout",20)+'</button>';
+    mobile.innerHTML = '<div class="row"><a class="btn btn-navy" href="#/my-courses">مساراتي</a>'
+      + '<button type="button" class="btn btn-ghost" data-action="logout">تسجيل الخروج</button></div>';
+  } else {
+    actions.innerHTML = '<a class="btn btn-ghost btn-sm" href="#/login">تسجيل دخول</a>'
+      + '<a class="btn btn-orange btn-sm" href="#/register">إنشاء حساب</a>';
+    mobile.innerHTML = '<div class="row"><a class="btn btn-ghost" href="#/login">تسجيل دخول</a>'
+      + '<a class="btn btn-orange" href="#/register">إنشاء حساب</a></div>';
+  }
+  var navMap = {home:"home", courses:"courses", course:"courses", teachers:"teachers", teacher:"teachers", contact:"contact"};
+  document.querySelectorAll("#mainNav a").forEach(function(a){
+    a.classList.toggle("active", a.getAttribute("data-nav") === navMap[page]);
+  });
+}
+function parseRoute(){
+  var hash = location.hash.replace(/^#\/?/, "");
+  var parts = hash.split("?");
+  var seg = parts[0].split("/").filter(Boolean);
+  var params = new URLSearchParams(parts[1] || "");
+  return {seg:seg, params:params};
+}
+function render(scrollTop){
+  var r = parseRoute();
+  var page = r.seg[0] || "home";
+  var html, routeKey = page + "/" + (r.seg[1] || "");
+  if(page === "home"){ html = homeHTML(); }
+  else if(page === "courses"){
+    if(r.params.get("subject")) state.courseSubject = r.params.get("subject");
+    html = coursesHTML();
+  }
+  else if(page === "teachers"){
+    if(r.params.get("subject")) state.teacherSubject = r.params.get("subject");
+    html = teachersHTML();
+  }
+  else if(page === "teacher"){
+    var t = teacherById(r.seg[1]);
+    if(state.lastRouteKey !== routeKey) state.teacherGrade = 3;
+    html = teacherHTML(t);
+  }
+  else if(page === "course"){
+    var c = courseById(r.seg[1]);
+    if(state.lastRouteKey !== routeKey) state.courseTab = "lessons";
+    html = courseHTML(c);
+  }
+  else if(page === "login"){ html = currentUser ? myCoursesHTML() : loginHTML(); }
+  else if(page === "register"){ html = currentUser ? myCoursesHTML() : registerHTML(); }
+  else if(page === "my-courses"){ html = myCoursesHTML(); }
+  else if(page === "contact"){ html = contactHTML(); }
+  else { page = "home"; html = homeHTML(); }
+  document.getElementById("app").innerHTML = html;
+  renderHeader(page);
+  document.getElementById("mobileNav").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+  if(scrollTop !== false){
+    window.scrollTo(0, 0);
+  }
+  state.lastRouteKey = routeKey;
+}
+function go(hash){
+  if(location.hash === hash){ render(false); }
+  else { location.hash = hash; }
+}
+
+/* ================= Modal ================= */
+function openModal(title, bodyHTML){
+  document.getElementById("modalBox").innerHTML =
+    '<div class="modal-head"><h3>'+esc(title)+'</h3>'
+    + '<button type="button" class="icon-btn" data-action="modal-close" aria-label="إغلاق">'+icon("x",20)+'</button></div>'
+    + '<div class="modal-body">'+bodyHTML+'</div>';
+  document.getElementById("modalOverlay").classList.add("open");
+}
+function closeModal(){
+  document.getElementById("modalOverlay").classList.remove("open");
+  currentQuiz = null;
+}
+function lessonModal(course, idx){
+  var l = course.lessons[idx];
+  var done = completedList(course.id).indexOf(idx) >= 0;
+  openModal(l.title,
+    '<div class="player"><span class="play-circle">'+icon("play",36)+'</span>'
+    + '<b>'+esc(l.title)+'</b><span>'+esc(course.title)+' — '+l.minutes+' دقيقة</span></div>'
+    + '<p style="color:var(--muted);font-weight:600;margin:0 0 18px">شاهد الحصة كاملة، وبعد ما تخلص علّمها كمُشاهدة عشان نسبة إنجازك في المسار تزيد، وبعدين حل كويز المحاضرة من تبويب «امتحانات وواجبات».</p>'
+    + (done
+      ? '<div class="info-note" style="text-align:center">الحصة دي متعلمة كمُشاهدة بالفعل. أحسنت!</div>'
+      : '<button type="button" class="btn btn-orange btn-block" data-action="mark-watched" data-course="'+course.id+'" data-index="'+idx+'">'+icon("check",20)+' علّمت الحصة كمُشاهدة</button>'));
+}
+function examModal(course, idx){
+  var e = course.exams[idx];
+  openModal(e.title,
+    '<div class="course-meta" style="font-size:15.5px;margin-bottom:16px">'
+    + '<span>'+icon("file",18)+' '+e.kind+'</span>'
+    + '<span>'+icon("check",18)+' '+e.questions+' سؤال</span>'
+    + '<span>'+icon("clock",18)+' '+e.minutes+' دقيقة</span></div>'
+    + '<p style="color:var(--muted);font-weight:600;margin:0 0 20px">جرّب أسئلة تدريبية سريعة من بنك أسئلة '+esc(subjectById(course.subject).name)+' عشان تقيس مستواك قبل الامتحان الكامل.</p>'
+    + '<button type="button" class="btn btn-orange btn-block" data-action="quiz-start" data-course="'+course.id+'">'+icon("play",19)+' ابدأ الأسئلة التدريبية</button>');
+}
+function quizHTML(){
+  var qs = currentQuiz.questions;
+  var html = qs.map(function(q, qi){
+    var opts = q[1].map(function(opt, oi){
+      var cls = "quiz-opt";
+      if(currentQuiz.submitted){
+        if(oi === q[2]) cls += " correct";
+        else if(currentQuiz.answers[qi] === oi) cls += " wrong";
+      } else if(currentQuiz.answers[qi] === oi) cls += " selected";
+      return '<button type="button" class="'+cls+'" data-action="quiz-opt" data-q="'+qi+'" data-o="'+oi+'"'+(currentQuiz.submitted?" disabled":"")+'>'
+        + '<span class="lesson-num" style="width:34px;height:34px;font-size:14px">'+["أ","ب","ج","د"][oi]+'</span>'+esc(opt)+'</button>';
+    }).join("");
+    return '<div class="quiz-q">'+(qi+1)+'. '+esc(q[0])+'</div>' + opts;
+  }).join("");
+  if(currentQuiz.submitted){
+    var score = qs.reduce(function(s,q,i){ return s + (currentQuiz.answers[i]===q[2] ? 1 : 0); }, 0);
+    html += '<div class="quiz-score"><b>'+score+' / '+qs.length+'</b>'
+      + '<p style="color:var(--muted);font-weight:700;margin:4px 0 18px">'
+      + (score===qs.length ? "ممتاز! إجاباتك كلها صح." : score>=2 ? "كويس جداً، راجع الإجابات الغلط وكمل." : "راجع الحصص وحاول تاني، هتقدر.") + '</p>'
+      + '<button type="button" class="btn btn-navy" data-action="modal-close">إغلاق</button></div>';
+  } else {
+    html += '<button type="button" class="btn btn-orange btn-block" data-action="quiz-submit" style="margin-top:22px">تسليم الإجابات</button>';
+  }
+  return html;
+}
+
+/* ================= Actions ================= */
+document.addEventListener("click", function(ev){
+  var overlay = document.getElementById("modalOverlay");
+  if(ev.target === overlay){ closeModal(); return; }
+  var el = ev.target.closest("[data-action]");
+  if(!el) return;
+  var action = el.getAttribute("data-action");
+  var id = el.getAttribute("data-id");
+
+  if(action === "subject-teachers"){
+    state.teacherSubject = id;
+    go("#/teachers?subject=" + id);
+    render(false);
+  }
+  else if(action === "chip-course-subject"){
+    state.courseSubject = id; state.courseLimit = 12; render(false);
+  }
+  else if(action === "chip-teacher-subject"){
+    state.teacherSubject = id; render(false);
+  }
+  else if(action === "load-more"){
+    state.courseLimit += 12;
+    document.getElementById("coursesGridWrap").innerHTML = coursesGridHTML();
+  }
+  else if(action === "grade-tab"){ state.teacherGrade = parseInt(id, 10); render(false); }
+  else if(action === "course-tab"){ state.courseTab = id; render(false); }
+  else if(action === "faq"){
+    var item = el.closest(".faq-item");
+    var wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(function(x){
+      x.classList.remove("open");
+      x.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+    });
+    if(!wasOpen){ item.classList.add("open"); el.setAttribute("aria-expanded", "true"); }
+  }
+  else if(action === "logout"){
+    if(session && session.access_token){
+      sbRequest("/auth/v1/logout", {method:"POST"}).catch(function(){});
+    }
+    clearSession();
+    userQuestions = [];
+    toast("تم تسجيل الخروج. نشوفك قريب!");
+    go("#/");
+    render(false);
+  }
+  else if(action === "lesson"){
+    var c1 = courseById(el.getAttribute("data-course"));
+    var idx1 = parseInt(el.getAttribute("data-index"), 10);
+    if(!isEnrolled(c1.id)){
+      toast("الحصة مقفولة — فعّل المسار بكود الشحن الأول", "error");
+      var card = document.getElementById("chargeCard");
+      if(card){
+        card.scrollIntoView({behavior:"smooth", block:"center"});
+        var inp = document.getElementById("chargeCode");
+        if(inp) setTimeout(function(){ inp.focus(); }, 450);
+      }
+    } else {
+      lessonModal(c1, idx1);
+    }
+  }
+  else if(action === "exam"){
+    var c2 = courseById(el.getAttribute("data-course"));
+    var idx2 = parseInt(el.getAttribute("data-index"), 10);
+    if(!isEnrolled(c2.id)){
+      toast("الامتحان مقفول — فعّل المسار بكود الشحن الأول", "error");
+      var card2 = document.getElementById("chargeCard");
+      if(card2) card2.scrollIntoView({behavior:"smooth", block:"center"});
+    } else {
+      examModal(c2, idx2);
+    }
+  }
+  else if(action === "mark-watched"){
+    var c3 = courseById(el.getAttribute("data-course"));
+    var idx3 = parseInt(el.getAttribute("data-index"), 10);
+    if(currentUser){
+      if(!currentUser.completed[c3.id]) currentUser.completed[c3.id] = [];
+      if(currentUser.completed[c3.id].indexOf(idx3) < 0) currentUser.completed[c3.id].push(idx3);
+      saveSession();
+    }
+    closeModal();
+    toast("أحسنت! تم تعليم الحصة كمُشاهدة", "success");
+    render(false);
+  }
+  else if(action === "quiz-start"){
+    var c4 = courseById(el.getAttribute("data-course"));
+    currentQuiz = {course:c4, questions:quizFor(c4.subject), answers:[], submitted:false};
+    openModal("أسئلة تدريبية — " + subjectById(c4.subject).name, quizHTML());
+  }
+  else if(action === "quiz-opt"){
+    if(!currentQuiz || currentQuiz.submitted) return;
+    currentQuiz.answers[parseInt(el.getAttribute("data-q"),10)] = parseInt(el.getAttribute("data-o"),10);
+    document.querySelector("#modalBox .modal-body").innerHTML = quizHTML();
+  }
+  else if(action === "quiz-submit"){
+    if(!currentQuiz) return;
+    var answered = currentQuiz.questions.every(function(_, i){ return currentQuiz.answers[i] != null; });
+    if(!answered){ toast("جاوب على كل الأسئلة الأول", "error"); return; }
+    currentQuiz.submitted = true;
+    document.querySelector("#modalBox .modal-body").innerHTML = quizHTML();
+  }
+  else if(action === "modal-close"){ closeModal(); }
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape") closeModal();
+});
+document.addEventListener("input", function(ev){
+  if(ev.target.id === "courseSearch"){
+    state.courseQuery = ev.target.value;
+    state.courseLimit = 12;
+    var wrap = document.getElementById("coursesGridWrap");
+    if(wrap) wrap.innerHTML = coursesGridHTML();
+  }
+});
+
+/* ================= Forms ================= */
+function showError(id, msg){
+  var el = document.getElementById(id);
+  if(el){ el.textContent = msg; el.classList.add("show"); }
+}
+function clearError(id){
+  var el = document.getElementById(id);
+  if(el){ el.textContent = ""; el.classList.remove("show"); }
+}
+function afterAuth(){
+  var target = state.pendingCourse ? "#/course/" + state.pendingCourse : "#/my-courses";
+  state.pendingCourse = null;
+  go(target);
+  render(false);
+}
+var NETWORK_MSG = "مش قادرين نوصل للسيرفر دلوقتي. اتأكد من اتصال النت وحاول تاني.";
+
+async function handleLogin(form){
+  var ident = document.getElementById("loginId").value.trim();
+  var pass = document.getElementById("loginPass").value;
+  clearError("authError");
+  setBtnLoading(form, true, "جاري تسجيل الدخول...");
+  try{
+    var username;
+    if(isPhoneLike(ident)){
+      var lookup = await sbRequest("/rest/v1/rpc/username_by_phone", {
+        method:"POST", token:SUPABASE_KEY, body:{p_phone: normalizePhone(ident)}
+      });
+      username = rpcString(lookup.data);
+      if(!username){
+        showError("authError", "رقم الهاتف ده مش مسجل على المنصة. اتأكد من الرقم أو اعمل حساب جديد.");
+        return;
+      }
+      username = String(username).trim().toLowerCase();
+    } else {
+      username = normalizeDigits(ident).trim().toLowerCase();
+    }
+    var r = await sbRequest("/auth/v1/token?grant_type=password", {
+      method:"POST", token:SUPABASE_KEY,
+      body:{email: usernameEmail(username), password: pass}
+    });
+    if(!r.ok || !r.data || !r.data.access_token){
+      showError("authError", "بيانات الدخول مش صحيحة. اتأكد من اسم المستخدم أو رقم الهاتف وكلمة المرور.");
+      return;
+    }
+    setSessionFromAuth(r.data, {
+      id: r.data.user && r.data.user.id, username: username,
+      first: username, last:"", phone:"", parentPhone:"", grade:3,
+      courses:[], completed:{}
+    });
+    await fetchProfile();
+    await fetchEnrollments();
+    saveSession();
+    toast("أهلاً بيك يا " + currentUser.first + "!", "success");
+    afterAuth();
+  }catch(e){
+    showError("authError", NETWORK_MSG);
+  }finally{
+    setBtnLoading(form, false);
+  }
+}
+
+async function handleRegister(form){
+  var first = document.getElementById("regFirst").value.trim();
+  var last = document.getElementById("regLast").value.trim();
+  var phone = normalizePhone(document.getElementById("regPhone").value);
+  var parent = normalizePhone(document.getElementById("regParent").value);
+  var username = normalizeDigits(document.getElementById("regUser").value).trim().toLowerCase();
+  var pass = document.getElementById("regPass").value;
+  var grade = parseInt(document.getElementById("regGrade").value, 10);
+  var phoneOk = /^01[0-9]{9}$/;
+  clearError("authError");
+  if(!phoneOk.test(phone)){ showError("authError", "رقم الهاتف لازم يكون 11 رقم ويبدأ بـ 01."); return; }
+  if(!phoneOk.test(parent)){ showError("authError", "رقم هاتف ولي الأمر لازم يكون 11 رقم ويبدأ بـ 01."); return; }
+  if(!/^[a-z0-9._-]{3,30}$/.test(username)){
+    showError("authError", "اسم المستخدم لازم يكون 3 حروف إنجليزية أو أرقام على الأقل، وبدون مسافات.");
+    return;
+  }
+  if(pass.length < 6){ showError("authError", "كلمة المرور لازم تكون 6 حروف على الأقل."); return; }
+  if(!(grade >= 1 && grade <= 3)){ showError("authError", "اختار الصف الدراسي."); return; }
+  setBtnLoading(form, true, "جاري إنشاء الحساب...");
+  try{
+    var lookup = await sbRequest("/rest/v1/rpc/username_by_phone", {
+      method:"POST", token:SUPABASE_KEY, body:{p_phone: phone}
+    });
+    if(rpcString(lookup.data)){
+      showError("authError", "رقم الهاتف ده مسجل بالفعل، سجّل دخولك بدل إنشاء حساب جديد.");
+      return;
+    }
+    var r = await sbRequest("/auth/v1/signup", {
+      method:"POST", token:SUPABASE_KEY,
+      body:{email: usernameEmail(username), password: pass}
+    });
+    var errText = apiErrorText(r.data).toLowerCase();
+    var identities = r.data && r.data.user && r.data.user.identities;
+    if(!r.ok || (Array.isArray(identities) && identities.length === 0)){
+      if(errText.indexOf("password") >= 0){
+        showError("authError", "كلمة المرور ضعيفة، اختار كلمة مرور أقوى (6 حروف على الأقل).");
+      } else if(errText.indexOf("already") >= 0 || errText.indexOf("exists") >= 0 ||
+                errText.indexOf("registered") >= 0 || (Array.isArray(identities) && identities.length === 0)){
+        showError("authError", "اسم المستخدم ده مستخدم بالفعل، اختار اسم تاني.");
+      } else {
+        showError("authError", "مقدرناش نعمل الحساب دلوقتي. حاول تاني، ولو المشكلة فضلت كلمنا واتساب على " + WA_DISPLAY + ".");
+      }
+      return;
+    }
+    var authData = r.data;
+    var userId = (authData.user && authData.user.id) || authData.id;
+    if(!authData.access_token){
+      var login = await sbRequest("/auth/v1/token?grant_type=password", {
+        method:"POST", token:SUPABASE_KEY,
+        body:{email: usernameEmail(username), password: pass}
+      });
+      if(login.ok && login.data && login.data.access_token){
+        authData = login.data;
+        userId = (authData.user && authData.user.id) || userId;
+      } else {
+        showError("authError", "تم إنشاء الحساب، سجّل دخولك باسم المستخدم وكلمة المرور.");
+        go("#/login");
+        return;
+      }
+    }
+    setSessionFromAuth(authData, {
+      id:userId, username:username, first:first, last:last,
+      phone:phone, parentPhone:parent, grade:grade, courses:[], completed:{}
+    });
+    var prof = await sbRequest("/rest/v1/profiles", {
+      method:"POST", prefer:"return=minimal",
+      body:{id:userId, username:username, first_name:first, last_name:last,
+            phone:phone, parent_phone:parent, grade:grade}
+    });
+    if(!prof.ok){
+      var pErr = apiErrorText(prof.data).toLowerCase();
+      clearSession();
+      if(pErr.indexOf("phone") >= 0){
+        showError("authError", "رقم الهاتف ده مسجل بالفعل، سجّل دخولك بدل إنشاء حساب جديد.");
+      } else if(pErr.indexOf("username") >= 0){
+        showError("authError", "اسم المستخدم ده مستخدم بالفعل، اختار اسم تاني.");
+      } else {
+        showError("authError", "حصلت مشكلة في حفظ بياناتك. حاول تاني، ولو المشكلة فضلت كلمنا واتساب على " + WA_DISPLAY + ".");
+      }
+      return;
+    }
+    await fetchEnrollments();
+    saveSession();
+    toast("تم إنشاء حسابك بنجاح، أهلاً بيك يا " + first + "!", "success");
+    afterAuth();
+  }catch(e){
+    showError("authError", NETWORK_MSG);
+  }finally{
+    setBtnLoading(form, false);
+  }
+}
+
+async function handleCharge(form){
+  var course = courseById(form.getAttribute("data-course"));
+  var code = normalizeDigits(document.getElementById("chargeCode").value).trim().toUpperCase();
+  clearError("chargeError");
+  if(!code){ showError("chargeError", "اكتب كود الشحن الأول."); return; }
+  if(!currentUser || !session){
+    state.pendingCourse = course.id;
+    toast("لازم تسجل دخول الأول عشان تشحن الكود على حسابك", "error");
+    go("#/login");
+    return;
+  }
+  setBtnLoading(form, true, "جاري الشحن...");
+  try{
+    var r = await sbRequest("/rest/v1/rpc/redeem_code", {
+      method:"POST", body:{p_code: code, p_course_id: course.id}
+    });
+    var result = (rpcString(r.data) || "").trim().toLowerCase();
+    if(result === "ok"){
+      await fetchEnrollments();
+      if(currentUser && currentUser.courses.indexOf(course.id) < 0){
+        currentUser.courses.push(course.id);
+        saveSession();
+      }
+      toast("تم تفعيل المسار بنجاح! الحصص والامتحانات اتفتحت.", "success");
+      render(false);
+      return;
+    }
+    if(result === "invalid_code"){
+      showError("chargeError", "الكود ده مش صحيح. اتأكد من الكود وحاول تاني، أو اشتري كود من واتساب على " + WA_DISPLAY + ".");
+    } else if(result === "already_used"){
+      showError("chargeError", "الكود ده مستخدم قبل كده ومينفعش يتشحن تاني. لو اشتريته بنفسك كلمنا واتساب على " + WA_DISPLAY + ".");
+    } else if(result === "wrong_course"){
+      showError("chargeError", "الكود ده خاص بمسار تاني. افتح صفحة المسار الصح واشحن الكود هناك.");
+    } else if(result === "not_logged_in"){
+      clearSession();
+      state.pendingCourse = course.id;
+      toast("لازم تسجل دخول الأول عشان تشحن الكود على حسابك", "error");
+      go("#/login");
+    } else {
+      showError("chargeError", "حصلت مشكلة أثناء الشحن. حاول تاني، ولو المشكلة فضلت كلمنا واتساب على " + WA_DISPLAY + ".");
+    }
+  }catch(e){
+    showError("chargeError", NETWORK_MSG);
+  }finally{
+    setBtnLoading(form, false);
+  }
+}
+
+async function handleAsk(form){
+  var course = courseById(form.getAttribute("data-course"));
+  var text = document.getElementById("askText").value.trim();
+  if(!text) return;
+  if(!currentUser || !session){
+    toast("لازم تسجل دخول الأول عشان تسأل المستر", "error");
+    go("#/login");
+    return;
+  }
+  setBtnLoading(form, true, "جاري الإرسال...");
+  try{
+    var r = await sbRequest("/rest/v1/questions", {
+      method:"POST", prefer:"return=minimal",
+      body:{user_id: currentUser.id, course_id: course.id, text: text}
+    });
+    if(r.ok){
+      userQuestions.unshift({courseId:course.id, text:text,
+        userName: currentUser.first + " " + currentUser.last});
+      toast("تم إرسال سؤالك للمستر", "success");
+      render(false);
+    } else {
+      toast("مقدرناش نبعت سؤالك دلوقتي. حاول تاني.", "error");
+    }
+  }catch(e){
+    toast(NETWORK_MSG, "error");
+  }finally{
+    setBtnLoading(form, false);
+  }
+}
+
+document.addEventListener("submit", function(ev){
+  var form = ev.target;
+  if(form.id === "loginForm"){ ev.preventDefault(); handleLogin(form); }
+  else if(form.id === "registerForm"){ ev.preventDefault(); handleRegister(form); }
+  else if(form.id === "chargeForm"){ ev.preventDefault(); handleCharge(form); }
+  else if(form.id === "askForm"){ ev.preventDefault(); handleAsk(form); }
+  else if(form.id === "contactForm"){
+    ev.preventDefault();
+    var msg = document.getElementById("contactText").value.trim();
+    if(!msg) return;
+    window.open(waLink(msg), "_blank");
+  }
+});
+
+/* ================= Init ================= */
+(function init(){
+  document.getElementById("menuBtn").innerHTML = icon("menu", 24);
+  document.getElementById("menuBtn").addEventListener("click", function(){
+    var nav = document.getElementById("mobileNav");
+    var open = nav.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(open));
+  });
+  document.getElementById("footerSubjects").innerHTML = SUBJECTS.slice(0,8).map(function(s){
+    return '<li><a href="#/teachers?subject='+s.id+'">'+esc(s.name)+'</a></li>';
+  }).join("");
+  document.getElementById("footerWa").innerHTML = icon("message",21)
+    + '<a target="_blank" rel="noopener" href="'+waLink("أهلاً، عندي استفسار عن منصة BECKHAM ONLINE")+'">واتساب: <span class="ltr">'+WA_DISPLAY+'</span></a>';
+  document.getElementById("footerPhone").innerHTML = icon("phone",21)
+    + '<a href="tel:+'+WA_NUMBER+'">اتصل بينا: <span class="ltr">'+WA_DISPLAY+'</span></a>';
+  var wa = document.getElementById("waFloat");
+  wa.href = waLink("أهلاً، محتاج مساعدة في منصة BECKHAM ONLINE");
+  wa.innerHTML = icon("message",23) + " تواصل مع الدعم الفني";
+  window.addEventListener("hashchange", function(){ render(true); });
+  loadStoredSession();
+  render(true);
+  if(session && currentUser){
+    var beforeSync = JSON.stringify(currentUser);
+    var syncUser = function(){
+      return Promise.all([fetchProfile(), fetchEnrollments()]).then(function(){
+        if(currentUser && JSON.stringify(currentUser) !== beforeSync) render(false);
+      });
+    };
+    if(!session.expires_at || session.expires_at < Date.now() + 60000){
+      refreshSession().then(function(ok){
+        if(ok) syncUser();
+        else { clearSession(); render(false); }
+      });
+    } else {
+      syncUser();
+    }
+  }
+})();
+</script>
+</body>
+</html>
