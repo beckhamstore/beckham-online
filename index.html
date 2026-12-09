@@ -100,6 +100,8 @@ nav.main a.active{color:var(--orange2)}
 .hero h1{margin:20px 0 6px;font-size:clamp(42px,7.5vw,78px);font-weight:900;letter-spacing:1px;line-height:1.12}
 .hero h1 .hl{color:var(--yellow)}
 .hero p.lead{max-width:680px;margin:10px auto 0;font-size:clamp(16.5px,2.4vw,20px);color:#d7e2f5;font-weight:600}
+.hero p.lead a{color:var(--yellow);font-weight:900;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero p.lead a:hover{color:#ffd95e}
 .hero-btns{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:34px}
 .hero-btns .btn{padding:14px 34px;font-size:17px;border-radius:14px;min-height:54px}
 .hero-feats{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin-top:36px;color:#c9d8f2;font-weight:700;font-size:15px}
@@ -1015,7 +1017,7 @@ function homeHTML(){
     + '<section class="hero">'
     +   '<span class="hero-badge">'+icon("grad",18)+' منصة الثانوية العامة أونلاين</span>'
     +   '<h1>BECKHAM <span class="hl">ONLINE</span></h1>'
-    +   '<p class="lead">كل مواد الثانوية العامة في مكان واحد: حصص مسجلة بجودة عالية، امتحانات وواجبات إلكترونية، ومتابعة مستمرة لحد ليلة الامتحان.</p>'
+    +   '<p class="lead">إذا كنت تواجه مشكلة في تسجيل الدخول أو شحن الكود والوصول إلى الكورس يمكنك أن تشاهد شرح كامل لعملية إنشاء الحساب وشحن الكود من <a href="https://beckhamstore.github.io/beckham-online/beckham_online_tutorial.mp4" target="_blank" rel="noopener">هنا</a></p>'
     +   '<div class="hero-btns">'+heroBtns+'</div>'
     +   '<div class="hero-feats">'
     +     '<span>'+icon("check",18)+' حصص مسجلة</span>'
